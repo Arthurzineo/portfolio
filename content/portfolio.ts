@@ -9,8 +9,8 @@ export const profile = {
   handle: "Dr4g0nR00t",
   role: { pt: "Security Engineering e AI Security", en: "Security Engineering and AI Security" } as Loc,
   intro: {
-    pt: "Desenvolvo ferramentas de detecção e resposta a incidentes e pesquiso como a IA identifica ataques web.",
-    en: "I build tools for threat detection and incident response, and study how AI detects web attacks.",
+    pt: "Desenvolvo ferramentas que ajudam equipes de segurança a investigar alertas. Pesquiso a detecção de ataques web com aprendizado de máquina e estudo como proteger sistemas de IA.",
+    en: "I build tools to help security teams investigate alerts. I research machine learning for web attack detection and study how to protect AI systems.",
   } as Loc,
   motto: "Security is a process, not a product.",
   mottoAuthor: "Bruce Schneier",
@@ -59,10 +59,10 @@ export const projects: readonly Project[] = [
       en: "How can analysts investigate Kaspersky events directly in Wazuh?",
     },
     description: {
-      pt: "O KSC Receiver usa IA para sugerir decoders a partir dos logs do Kaspersky Security Center. Após a revisão, os eventos ficam disponíveis para busca no Wazuh e no OpenSearch.",
-      en: "An AI-assisted pipeline that transforms Kaspersky Security Center logs into decoders and searchable Wazuh/OpenSearch events.",
+      pt: "Criei um protótipo em Go para receber eventos do Kaspersky Security Center por Syslog. Quando o Wazuh não reconhece um formato, o serviço usa IA para sugerir um decoder. Depois da revisão, os campos estruturados podem ser pesquisados no OpenSearch.",
+      en: "I built a prototype in Go that receives Kaspersky Security Center events over Syslog. When Wazuh does not recognize a format, the service uses AI to suggest a decoder. Reviewed fields become searchable in OpenSearch.",
     },
-    tags: ["Python", "Wazuh", "OpenSearch", "AI"],
+    tags: ["Go", "Syslog", "Wazuh", "OpenSearch", "AI"],
     images: [
       {
         src: "/ksc-receiver-events.png",
@@ -190,20 +190,6 @@ export const projects: readonly Project[] = [
   },
 ];
 
-export type Course = { id: "smart-recon"; name: string; detail: Loc };
-// review: only the course evidenced in the previous site (its certificate is in the Recon Automation
-// gallery) is listed. Add the others here; provider and year are unknown and left out on purpose.
-export const courses: readonly Course[] = [
-  {
-    id: "smart-recon",
-    name: "Smart Recon para Pentest",
-    detail: {
-      pt: "Curso de reconhecimento para testes de intrusão, com certificado.",
-      en: "Reconnaissance course for penetration testing, with certificate.",
-    },
-  },
-];
-
 export type Role = {
   id: string;
   start: number;
@@ -221,7 +207,7 @@ export const experience: readonly Role[] = [
     end: null,
     period: { pt: "2026 — presente", en: "2026 — present" },
     role: { pt: "Técnico de TI Sênior", en: "Senior IT Technician" },
-    org: { pt: "Universidade de Caxias do Sul", en: "University of Caxias do Sul" },
+    org: { pt: "Fundação Universidade de Caxias do Sul (FUCS)", en: "Fundação Universidade de Caxias do Sul (FUCS)" },
     description: {
       pt: "Segurança de endpoints, SIEM/EDR, análise de vulnerabilidades, integrações, automação e suporte à infraestrutura crítica.",
       en: "Endpoint security, SIEM/EDR, vulnerability analysis, integrations, automation, and critical infrastructure support.",
@@ -277,28 +263,10 @@ export const experience: readonly Role[] = [
   },
 ];
 
-export type CertId = "cysa" | "pentest" | "security-plus" | "sophos" | "secai" | "securityx";
-export type Certification = {
-  id: CertId;
-  name: string;
-  detail: string;
-  status: "done" | "progress";
-};
-
-// SecAI+ confirmed as completed by the owner on 2026-11-14. review: SecurityX still in progress?
-export const certifications: readonly Certification[] = [
-  { id: "cysa", name: "CompTIA CySA+", detail: "Cybersecurity Analyst", status: "done" },
-  { id: "pentest", name: "CompTIA PenTest+", detail: "Penetration Testing", status: "done" },
-  { id: "security-plus", name: "CompTIA Security+", detail: "Security Foundations", status: "done" },
-  { id: "sophos", name: "Sophos Engineer", detail: "Endpoint & Network Security", status: "done" },
-  { id: "secai", name: "CompTIA SecAI+", detail: "AI Security", status: "done" },
-  { id: "securityx", name: "CompTIA SecurityX", detail: "Advanced Security Architecture", status: "progress" },
-];
-
 // review: expected graduation year carried over from the previous site.
 export const education: Loc = {
-  pt: "Engenharia de Software, UCS. Conclusão prevista em 2026.",
-  en: "Software Engineering, UCS. Expected graduation in 2026.",
+  pt: "Engenharia de Software · Universidade de Caxias do Sul · 2022–2026 (previsão).",
+  en: "Software Engineering · University of Caxias do Sul · 2022–2026 (expected).",
 };
 
 // review: rewritten on 2026-11-14 from what the owner said about the current scope of the thesis.

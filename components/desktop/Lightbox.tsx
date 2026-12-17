@@ -6,7 +6,7 @@ import type { Lang, Project } from "@/content/portfolio";
 import type { UI } from "@/components/desktop/labels";
 import { Icon } from "./Icon";
 
-type Props = { project: Project; start: number; lang: Lang; t: UI; onClose: () => void };
+type Props = { project: Pick<Project, "title" | "images">; start: number; lang: Lang; t: UI; onClose: () => void };
 
 export function Lightbox({ project, start, lang, t, onClose }: Props) {
   const dialog = useRef<HTMLDialogElement>(null);

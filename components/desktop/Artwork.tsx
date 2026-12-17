@@ -1,5 +1,8 @@
 import {
   Activity,
+  Newspaper,
+  GraduationCap,
+  Images,
   Network,
   Radar,
   ShieldCheck,
@@ -28,6 +31,9 @@ const symbols: Record<string, LucideIcon> = {
   code: CodeXml,
   work: BriefcaseBusiness,
   badge: Award,
+  cap: GraduationCap,
+  posts: Newspaper,
+  gallery: Images,
   flask: FlaskConical,
   home: House,
   photo: Photo,

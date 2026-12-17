@@ -424,16 +424,105 @@
   width: 100%;
   object-fit: contain;
 }
-.credential {
-  text-align: center;
+/* Credentials use the same viewer for individual documents and the gallery. */
+.credential-title {
+  display: flex;
+  align-items: center;
+  gap: 15px;
 }
-.credential svg.art {
-  margin: 8% auto 20px;
+.credential-title h2 {
+  font-size: clamp(18px, 4cqw, 25px);
 }
-.credential strong {
+.credential-title span {
   display: block;
   color: var(--accent);
-  margin-bottom: 24px;
+  font-size: 14px;
+  margin-top: 4px;
+}
+.credential .proof {
+  margin: 15px 0;
+}
+.proof {
+  position: relative;
+  display: block;
+  border: 1px solid #40587a;
+  width: 100%;
+  border-radius: 7px;
+  overflow: hidden;
+  background: #081327;
+}
+.proof:hover {
+  border-color: var(--accent);
+}
+.proof img {
+  height: clamp(185px, 34cqw, 305px);
+  width: 100%;
+  object-fit: contain;
+}
+.proof svg {
+  position: absolute;
+  right: 7px;
+  bottom: 7px;
+  box-sizing: content-box;
+  background: #08162bdc;
+  color: white;
+  padding: 7px;
+  border-radius: 50%;
+}
+.proof-label {
+  color: var(--text);
+  display: block;
+  font-weight: 560;
+  text-align: left;
+  line-height: 1.25;
+  margin-top: 8px;
+  font-size: 14px;
+}
+.proof-label span,
+.proof-label:hover,
+.paper-mark {
+  color: var(--accent);
+}
+.evidence {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+.evidence small {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 3px;
+}
+.evidence .proof img {
+  height: clamp(110px, 22cqw, 210px);
+}
+.reading-credentials li {
+  padding: 15px 0;
+  border-bottom: 1px solid var(--line);
+}
+.reading-credentials div {
+  color: #b9c9de;
+  font-size: 14px;
+}
+.reading-credentials a {
+  display: inline-block;
+  font-size: 14px;
+  margin-right: 16px;
+}
+@container (max-width:480px) {
+  .evidence {
+    grid-template-columns: 1fr;
+  }
+  .evidence .proof img {
+    height: 155px;
+  }
+  .credential-title {
+    gap: 10px;
+  }
+  .credential-title svg.art {
+    width: 38px;
+  }
 }
 .prefs h3 {
   font-size: 16px;
@@ -729,4 +818,23 @@
   width: fit-content;
   font-size: 14px;
   padding: 2px 0;
+}
+
+.paper-mark {
+  display: inline-block;
+  margin-left: 4px;
+  vertical-align: -2px;
+}
+.posts section {
+  padding: 14px 0 18px;
+  border-bottom: 1px solid var(--line);
+}
+.posts section p {
+  margin-block: 8px;
+}
+.posts section h3 {
+  margin-top: 4px;
+}
+.posts > a {
+  margin-top: 20px;
 }

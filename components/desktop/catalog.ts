@@ -1,13 +1,5 @@
-import {
-  certifications,
-  courses,
-  education,
-  experience,
-  profile,
-  projects,
-  research,
-  type Lang,
-} from "@/content/portfolio";
+import { education, experience, profile, projects, research, type Lang } from "@/content/portfolio";
+import { article, certifications, courses, credentialText, issueDate } from "@/content/credentials";
 import { scores } from "@/content/experiment";
 
 export type Entry = {
@@ -24,6 +16,8 @@ export type Entry = {
     | "chart"
     | "sheet"
     | "project"
+    | "posts"
+    | "gallery"
     | "badge"
     | "bin"
     | "guide";
@@ -35,8 +29,8 @@ export type Entry = {
 };
 
 export const shortcuts = ["about", "projects", "experience", "certifications", "research", "contact"];
-export const folders = ["home", "projects", "experience", "certifications", "research", "photos"];
-export const apps = ["terminal", "home", "about", "browser", "settings", "guide"];
+export const folders = ["home", "projects", "experience", "certifications", "courses", "research", "photos"];
+export const apps = ["terminal", "home", "about", "posts", "browser", "settings", "guide"];
 export const aliases: Record<string, string> = {
   inicio: "terminal",
   core: "terminal",
@@ -47,7 +41,9 @@ export const aliases: Record<string, string> = {
   formacao: "education",
   contato: "contact",
   cursos: "courses",
-  "smart-recon": "courses",
+  publicacoes: "posts",
+  comprovantes: "evidence",
+  proofs: "evidence",
   "software-engineering": "education",
   security: "projects",
   ai: "research",
@@ -88,6 +84,11 @@ export function catalog(lang: Lang) {
       "My research explores whether SQL injection classifiers keep working when the source of the data changes.",
     ),
     "",
+    tr(
+      "Tenho as certificações CompTIA Security+, CySA+, PenTest+ e SecAI+. Estudo segurança de modelos de linguagem, modelagem de ameaças e governança de IA.",
+      "I hold CompTIA Security+, CySA+, PenTest+ and SecAI+. I study language model security, threat modeling and AI governance.",
+    ),
+    "",
     profile.contact.text[lang],
     "",
     contact,
@@ -95,11 +96,15 @@ export function catalog(lang: Lang) {
   const roleTexts = experience.map((r) =>
     [r.role[lang], r.org[lang], r.period[lang], "", r.description[lang]].join("\n"),
   );
-  const creds = certifications.map((c) =>
-    [c.name, c.detail, c.status === "done" ? tr("Concluída", "Completed") : tr("Em preparação", "In progress")].join(
-      "\n",
-    ),
-  );
+  const articleText = [
+    article.title[lang],
+    issueDate(article.date, lang),
+    "",
+    article.summary[lang],
+    "",
+    article.url,
+  ].join("\n");
+  const courseSummary = courses.map((c) => credentialText(c, lang)).join("\n\n");
   const resume = [
     about,
     tr("EXPERIÊNCIA", "EXPERIENCE"),
@@ -107,7 +112,11 @@ export function catalog(lang: Lang) {
     tr("FORMAÇÃO", "EDUCATION"),
     education[lang],
     tr("CERTIFICAÇÕES", "CERTIFICATIONS"),
-    ...creds,
+    ...certifications.filter((c) => c.status !== "progress").map((c) => credentialText(c, lang)),
+    tr("CURSOS E TRILHAS", "COURSES AND LEARNING PATHS"),
+    courseSummary,
+    tr("PUBLICAÇÃO", "PUBLICATION"),
+    article.title[lang] + "\n" + article.url,
     tr("PROJETOS", "PROJECTS"),
     ...projects.map((p) => [p.title, p.description[lang], p.repository].filter(Boolean).join("\n")),
   ].join("\n\n");
@@ -156,6 +165,13 @@ export function catalog(lang: Lang) {
     },
     { id: "contact", name: tr("Contato", "Contact"), kind: "contact", parent: "home", hint: "LinkedIn GitHub" },
     { id: "photos", name: tr("Fotos", "Photos"), kind: "folder", symbol: "photo", parent: "home" },
+    {
+      id: "posts",
+      name: tr("Publicações", "Posts"),
+      kind: "posts",
+      parent: "home",
+      hint: "LinkedIn · BSides São Paulo",
+    },
     { id: "resume", name: tr("Currículo.txt", "Resume.txt"), kind: "text", parent: "home", text: resume, hint: "CV" },
     {
       id: "education",
@@ -166,10 +182,27 @@ export function catalog(lang: Lang) {
     },
     {
       id: "courses",
-      name: tr("Cursos.txt", "Courses.txt"),
-      kind: "text",
+      name: tr("Cursos", "Courses"),
+      kind: "folder",
       parent: "certifications",
-      text: courses.map((c) => c.name + "\n" + c.detail[lang]).join("\n\n"),
+      symbol: "cap",
+      hint: tr("Cursos e trilhas", "Courses and learning paths"),
+    },
+    {
+      id: "evidence",
+      name: tr("Comprovantes", "Certificates"),
+      kind: "gallery",
+      parent: "certifications",
+      hint: tr("Galeria de certificados", "Certificate gallery"),
+    },
+    { id: "course-list", name: tr("Cursos.txt", "Courses.txt"), kind: "text", parent: "courses", text: courseSummary },
+    {
+      id: "article",
+      name: tr("Security+ e CySA+.txt", "Security+ and CySA+.txt"),
+      kind: "text",
+      parent: "research",
+      text: articleText,
+      hint: "LinkedIn · " + article.title[lang],
     },
     {
       id: "experiment",
@@ -228,14 +261,25 @@ export function catalog(lang: Lang) {
         text: roleTexts[i],
       }),
     ),
-    ...certifications.map(
-      (c, i): Entry => ({
+    ...[...certifications, ...courses].map(
+      (c): Entry => ({
         id: c.id,
         name: c.name,
         kind: "badge",
-        parent: "certifications",
-        hint: c.detail,
-        text: creds[i],
+        parent: courses.includes(c) ? "courses" : "certifications",
+        symbol: courses.includes(c) ? "cap" : "badge",
+        hint: [
+          c.status === "progress"
+            ? tr("Em preparação", "In progress")
+            : courses.includes(c)
+              ? c.issuer
+              : tr("Concluída", "Completed"),
+          c.issued,
+          c.detail[lang],
+        ]
+          .filter(Boolean)
+          .join(" · "),
+        text: credentialText(c, lang),
       }),
     ),
     ...Object.entries(profile.portraits).map(
@@ -245,7 +289,12 @@ export function catalog(lang: Lang) {
   const byId = new Map(entries.map((e) => [e.id, e]));
   const get = (id: string) => byId.get(id) ?? byId.get("home")!;
   const children = (parent: string) => entries.filter((e) => e.parent === parent);
+  function path(id: string): string {
+    const e = get(id);
+    return e.parent ? path(e.parent) + "/" + e.name : id === "home" ? "~" : "~/" + e.name;
+  }
   function find(s: string) {
+    if (fold(s) === fold(get("course-list").name)) return get("course-list");
     const key = fold(s)
       .replace(/\.txt$/, "")
       .replace(/[-_ ]/g, "");
@@ -258,5 +307,5 @@ export function catalog(lang: Lang) {
       ),
     );
   }
-  return { entries, byId, get, children, find, tr, lang };
+  return { entries, byId, get, children, find, path, tr, lang };
 }

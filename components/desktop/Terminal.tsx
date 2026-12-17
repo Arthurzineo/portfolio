@@ -58,7 +58,7 @@ export function Terminal({ fs, open, close, active }: { active: boolean; fs: Fil
   useEffect(() => {
     if (active && window.matchMedia("(pointer:fine)").matches) field.current?.focus({ preventScroll: true });
   }, [active]);
-  const path = cwd === "home" ? "~" : "~/" + fs.get(cwd).name;
+  const path = fs.path(cwd);
   function run(command: string) {
     const line: Line = { prompt: path, command };
     setInput("");
@@ -67,6 +67,14 @@ export function Terminal({ fs, open, close, active }: { active: boolean; fs: Fil
     const arg = parts.join(" ").replace(/["']/g, "").replace(/^~?\//, "").replace(/\/$/, "");
     const target = fs.find(arg.split("/").at(-1) ?? "");
     const missing = tr("Arquivo ou pasta não encontrado. Use ls.", "No such file or directory. Try ls.");
+    function tree(id: string, indent = ""): string[] {
+      return fs
+        .children(id)
+        .flatMap((e) => [
+          indent + e.name + (e.kind === "folder" ? "/" : ""),
+          ...(e.kind === "folder" ? tree(e.id, indent + "  ") : []),
+        ]);
+    }
     switch (op.toLowerCase()) {
       case "":
         break;
@@ -90,15 +98,7 @@ export function Terminal({ fs, open, close, active }: { active: boolean; fs: Fil
         line.result = history.map(({ command }, i) => String(i + 1).padStart(3) + "  " + command).join("\n");
         break;
       case "tree":
-        line.result = [
-          path,
-          ...fs
-            .children(cwd)
-            .flatMap((e) => [
-              e.name + (e.kind === "folder" ? "/" : ""),
-              ...fs.children(e.id).map((f) => "  " + f.name),
-            ]),
-        ].join("\n");
+        line.result = [path, ...tree(cwd)].join("\n");
         break;
       case "ls":
       case "dir": {
@@ -108,7 +108,8 @@ export function Terminal({ fs, open, close, active }: { active: boolean; fs: Fil
         break;
       }
       case "cd":
-        if (!arg || arg === ".." || arg === "~") setCwd("home");
+        if (arg === "..") setCwd(fs.get(cwd).parent ?? "home");
+        else if (!arg || arg === "~") setCwd("home");
         else if (target?.kind === "folder") setCwd(target.id);
         else line.result = missing;
         break;

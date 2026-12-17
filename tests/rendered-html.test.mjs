@@ -64,3 +64,24 @@ test("the no-script reading view exposes projects, contacts, resume and research
   assert.match(html, /CompTIA SecAI\+/);
   assert.match(html, /Universidade de Caxias do Sul/);
 });
+
+test("reading view distinguishes courses, completed credentials and the SecurityX study goal", async () => {
+  const html = await initialHTML();
+  const lists = Array.from(html.matchAll(/<ul class="reading-credentials">([\s\S]*?)<\/ul>/g), (m) => m[1]);
+  assert.equal(lists.length, 2);
+  const [certifications, courses] = lists;
+  assert.equal((certifications.match(/<li>/g) ?? []).length, 6);
+  assert.equal((courses.match(/<li>/g) ?? []).length, 10);
+  assert.match(certifications, /CompTIA SecurityX<\/strong><div>CompTIA · Em preparação/);
+  assert.match(certifications, /23 de fevereiro de 2026/);
+  assert.match(courses, /Web Attack Detection and Analysis/);
+  assert.match(courses, /courses\.edx\.org\/certificates\//);
+  assert.match(courses, /cursos\.alura\.com\.br\/degree\/certificate\//);
+  assert.equal((lists.join("").match(/Ver comprovante/g) ?? []).length, 4);
+  const link = html.match(/href="data:text\/plain[^"]+"/)?.[0];
+  assert.ok(link);
+  const resume = decodeURIComponent(link);
+  assert.match(resume, /LetsDefend/);
+  assert.match(resume, /KSC Receiver/);
+  assert.doesNotMatch(resume, /CompTIA SecurityX/);
+});

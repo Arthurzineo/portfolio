@@ -40,7 +40,9 @@ Use Node.js 22.13 ou superior e Bash. Execute `npm ci` e depois `npm run dev`. O
 
 | Arquivo | Responsabilidade |
 | --- | --- |
-| `content/portfolio.ts` | Perfil, contatos, projetos, histórico profissional, credenciais e formação |
+| `content/portfolio.ts` | Perfil, contatos, projetos, histórico profissional e formação |
+| `content/credentials.ts` | Certificações, cursos, datas de emissão, comprovantes e links públicos |
+| `components/desktop/Posts.tsx` | Resumos de publicações selecionadas do autor no LinkedIn |
 | `content/experiment.ts` | Médias de F1 por base de teste e fontes versionadas |
 | `components/desktop/catalog.ts` | Pastas, arquivos, currículo e aliases de links antigos |
 | `components/desktop/Desktop.tsx` e `layout.ts` | Janelas, foco, grade e arraste |
@@ -51,3 +53,9 @@ Use Node.js 22.13 ou superior e Bash. Execute `npm ci` e depois `npm run dev`. O
 Os resultados da pesquisa correspondem ao protocolo histórico LODO C com CatBoost, lex64 e cinco sementes. Para atualizá-los, confira se as duas tabelas usam a mesma revisão e revise a interpretação nos dois idiomas. As imagens dos projetos incluem as dimensões originais para preservar a proporção durante o carregamento.
 
 O [documento histórico](docs/SYNAPSE-OS.md) registra a versão anterior e a origem dos componentes de terceiros.
+
+## Cursos, publicações e documentos
+
+Os atalhos `#certificacoes`, `#cursos`, `#comprovantes` e `#publicacoes` abrem as respectivas janelas. Os comandos `cd Cursos`, `cat Cursos.txt` e `open Comprovantes` também acessam esse material. O currículo inclui somente certificações concluídas.
+
+A seção usa os dados públicos do [perfil do autor no LinkedIn](https://br.linkedin.com/in/arthur-goncalves-security), o artigo sobre Security+ e CySA+ e a publicação sobre PenTest+. Os links para os documentos da Alura e do edX estão nas respectivas fichas. As imagens são locais. A prévia da PenTest+ é um recorte da publicação do autor que deixa de fora os identificadores do exame. Preserve a precisão das datas originais ao incluir credenciais.

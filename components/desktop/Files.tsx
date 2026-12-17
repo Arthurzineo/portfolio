@@ -11,15 +11,19 @@ import {
   ExternalLink,
   Grid2X2,
   Home,
+  Paperclip,
   List,
   Search,
   ZoomIn,
 } from "lucide-react";
-import { certifications, experience, profile, projects, type Project } from "@/content/portfolio";
+import { article, certifications, courses, evidence } from "@/content/credentials";
+import { CredentialView, EvidenceView, ReadingCredentials } from "./Credentials";
+import { experience, profile, projects, type Project } from "@/content/portfolio";
 import { scores } from "@/content/experiment";
 import { Art } from "./Artwork";
 import { Experiment } from "./Experiment";
 import { Icon } from "./Icon";
+import { Posts } from "./Posts";
 import { Lightbox } from "./Lightbox";
 import { galleryUI } from "./labels";
 import { fold, folders, type Files, type Open, type Entry } from "./catalog";
@@ -118,9 +122,29 @@ export function Folder({ fs, open, item, navigation = { list: [item.id], at: 0 }
                   <Art item={e} size={rows ? 30 : 49} />
                 )}
                 <span>{e.name}</span>
-                {(rows || e.parent === "experience" || e.kind === "project") && (
-                  <small>{e.hint?.split(" · ")[0]}</small>
+                {e.kind === "badge" && (
+                  <small>
+                    {e.hint?.split(" · ")[0]}
+                    {evidence.some((x) => x.credential.id === e.id) && (
+                      <span title={tr("Comprovante disponível", "Certificate available")} className="paper-mark">
+                        <Paperclip size={12} aria-hidden="true" />
+                      </span>
+                    )}
+                  </small>
                 )}
+                {e.kind === "gallery" && (
+                  <small>
+                    {evidence.length} {tr("imagens", "images")}
+                  </small>
+                )}
+                {e.id === "courses" && (
+                  <small>
+                    {courses.length} {tr("cursos", "courses")}
+                  </small>
+                )}
+                {((rows && e.kind !== "badge" && e.kind !== "gallery" && e.id !== "courses") ||
+                  e.parent === "experience" ||
+                  e.kind === "project") && <small>{e.hint?.split(" · ")[0]}</small>}
               </button>
             ))}
             {!list.length && <p>{tr("Nenhum arquivo encontrado.", "No files found.")}</p>}
@@ -131,7 +155,7 @@ export function Folder({ fs, open, item, navigation = { list: [item.id], at: 0 }
         <span>
           {list.length} {tr(list.length === 1 ? "item" : "itens", list.length === 1 ? "item" : "items")}
         </span>
-        <span> /home/arthur{current.id !== "home" ? "/" + current.name : ""}</span>
+        <span>{fs.path(current.id).replace("~", "/home/arthur")}</span>
       </div>
     </div>
   );
@@ -212,9 +236,9 @@ function TextFile({ fs, open, item }: Props) {
             </div>
           ))}
         </div>
-        {item.id === "courses" && (
-          <button className="link" onClick={() => open("recon-automation")}>
-            {tr("Ver certificado", "View certificate")} →
+        {item.id === "course-list" && (
+          <button className="link" onClick={() => open("evidence")}>
+            {tr("Ver comprovantes", "View certificates")} →
           </button>
         )}
       </div>
@@ -259,6 +283,12 @@ function Links({ fs, open, item }: Props) {
         <a href={profile.contact.github} target="_blank" rel="noreferrer">
           <Icon name="github" size={26} /> GitHub · Arthurzineo <ExternalLink />
         </a>
+        {browser && (
+          <a href={article.url} target="_blank" rel="noreferrer">
+            <Icon name="linkedin" size={26} />
+            {article.title[lang]} <ExternalLink />
+          </a>
+        )}
         {browser &&
           projects
             .filter((p) => p.repository)
@@ -270,6 +300,10 @@ function Links({ fs, open, item }: Props) {
               </a>
             ))}
       </div>
+      <button className="action" onClick={() => open("posts")}>
+        <Icon name="linkedin" size={17} />
+        {fs.get("posts").name}
+      </button>
       <DownloadFile item={fs.get("resume")} fs={fs} />
     </div>
   );
@@ -338,20 +372,12 @@ export function DocumentView(props: Props) {
     case "browser":
     case "contact":
       return <Links {...props} />;
-    case "badge": {
-      const c = certifications.find((c) => c.id === item.id)!;
-      return (
-        <div className="reader scroll credential">
-          <Art item={item} size={72} />
-          <h2>{c.name}</h2>
-          <p>{c.detail}</p>
-          <strong>{c.status === "done" ? tr("Concluída", "Completed") : tr("Em preparação", "In progress")}</strong>
-          <button className="action" onClick={() => open("certifications")}>
-            {fs.get("certifications").name}
-          </button>
-        </div>
-      );
-    }
+    case "badge":
+      return <CredentialView {...props} />;
+    case "posts":
+      return <Posts fs={fs} open={open} />;
+    case "gallery":
+      return <EvidenceView {...props} />;
     case "sheet":
       return (
         <div className="reader scroll">
@@ -467,13 +493,15 @@ export function PlainView({ fs, back }: { fs: Files; back: () => void }) {
       ))}
       <p>{fs.get("education").text}</p>
       <h2>{fs.get("certifications").name}</h2>
-      {certifications.map((c) => (
-        <p key={c.id}>
-          {c.name} · {c.status === "done" ? tr("Concluída", "Completed") : tr("Em preparação", "In progress")}
-        </p>
-      ))}
-      <p>{fs.get("courses").text}</p>
+      <ReadingCredentials entries={certifications} fs={fs} />
+      <h2>{fs.get("courses").name}</h2>
+      <ReadingCredentials entries={courses} fs={fs} />
       <h2>{fs.get("research").name}</h2>
+      <section>
+        <h3>{article.title[lang]}</h3>
+        <p>{article.summary[lang]}</p>
+        <a href={article.url}>{article.label[lang]}</a>
+      </section>
       <Experiment lang={lang} />
     </article>
   );
