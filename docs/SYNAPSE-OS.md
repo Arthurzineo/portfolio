@@ -1,5 +1,7 @@
 # Synapse OS
 
+> Historical design notes from November 2026. See the [README](../README.md) for current navigation, build and verification.
+
 Redesign of the portfolio as a neural interface (direction A, "Cortex Orbital").
 Base commit: `3bae8d3`. Branch: `redesign/synapse-os`.
 
@@ -22,7 +24,7 @@ Base commit: `3bae8d3`. Branch: `redesign/synapse-os`.
 - Server renders Focus Mode, so all content is in the HTML. A boot script picks the mode before first paint:
   neural when WebGL exists, Focus when there is no WebGL, when the visitor chose it, or on first visit with
   `prefers-reduced-motion`. Without JavaScript, Focus Mode shows.
-- Selection lives in the hash (`#/ksc-receiver`), so back/forward and deep links work. `Esc` returns to the core.
+- Selection lives in the hash (`#/inoichi`), so back/forward and deep links work. `Esc` returns to the core.
 - `Ctrl/Cmd + K` opens the command palette (projects, areas, technologies, certifications, roles, actions).
 - Completed certifications are nodes around Certifications; the ones in progress stay in the panel list.
 - Education and Courses are areas with their own item nodes (the degree; the one course evidenced in the old site).

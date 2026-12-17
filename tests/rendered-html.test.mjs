@@ -4,7 +4,7 @@ import test from "node:test";
 const developmentPreviewMeta =
   /<meta(?=[^>]*\bname=["']codex-preview["'])(?=[^>]*\bcontent=["']development["'])[^>]*>/i;
 
-test("renders development preview metadata", async () => {
+async function renderHome() {
   const workerUrl = new URL("../dist/server/index.js", import.meta.url);
   workerUrl.searchParams.set("test", `${process.pid}-${Date.now()}`);
   const { default: worker } = await import(workerUrl.href);
@@ -25,9 +25,86 @@ test("renders development preview metadata", async () => {
   );
 
   assert.equal(response.status, 200);
-  assert.match(
-    response.headers.get("content-type") ?? "",
-    /^text\/html\b/i,
-  );
-  assert.match(await response.text(), developmentPreviewMeta);
+  assert.match(response.headers.get("content-type") ?? "", /^text\/html\b/i);
+  return response.text();
+}
+
+test("renders development preview metadata", async () => {
+  assert.match(await renderHome(), developmentPreviewMeta);
+});
+
+async function initialHTML() {
+  return (await renderHome()).replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "");
+}
+
+test("the desktop and its shortcuts are present in the initial HTML", async () => {
+  const html = await initialHTML();
+  for (const id of ["about", "projects", "research", "experience", "certifications", "contact", "bin"]) {
+    assert.ok(html.includes('data-icon="' + id + '"'), id);
+  }
+  assert.match(html, /data-window="terminal"/);
+  assert.match(html, /<h1>Arthur Gonçalves<\/h1>/);
+  assert.match(html, /fastfetch/);
+  assert.match(html, /Sobre mim\.txt/);
+  assert.match(html, /<img[^>]+dragon\.webp/);
+  assert.doesNotMatch(html, /<canvas|NeuralScene|horizon\.webp/);
+});
+
+test("the no-script reading view exposes projects, contacts, resume and research sources", async () => {
+  const html = (await initialHTML()).match(/<article class="plain">[\s\S]*?<\/article>/)?.[0];
+  assert.ok(html);
+  for (const project of [
+    "megazord",
+    "scribrief",
+    "endpoint-receiver",
+    "inoichi",
+    "recon-automation",
+    "web-attack-detection",
+    "openrmf",
+  ]) {
+    assert.ok(html.includes('id="list-' + project + '"'), project);
+  }
+  assert.match(html, /download="Currículo\.txt"/);
+  assert.match(html, /href="https:\/\/github.com\/Arthurzineo\/inoichi"/);
+  assert.match(html, /href="https:\/\/www.linkedin.com\/in\/arthur-goncalves-security"/);
+  assert.match(html, /figure_lodo_RAW\.csv/);
+  assert.match(html, /figure_lodo_CANONICALIZED\.csv/);
+  assert.match(html, /CompTIA SecAI\+/);
+  assert.match(html, /Universidade de Caxias do Sul/);
+});
+
+test("reading view distinguishes courses, completed credentials and the SecurityX study goal", async () => {
+  const html = await initialHTML();
+  const lists = Array.from(html.matchAll(/<ul class="reading-credentials">([\s\S]*?)<\/ul>/g), (m) => m[1]);
+  assert.equal(lists.length, 2);
+  const [certifications, courses] = lists;
+  assert.equal((certifications.match(/<li>/g) ?? []).length, 6);
+  assert.equal((courses.match(/<li>/g) ?? []).length, 10);
+  assert.match(certifications, /CompTIA SecurityX<\/strong><div>CompTIA · Em preparação/);
+  assert.match(certifications, /23 de fevereiro de 2026/);
+  assert.match(courses, /Web Attack Detection and Analysis/);
+  assert.match(courses, /courses\.edx\.org\/certificates\//);
+  assert.match(courses, /cursos\.alura\.com\.br\/degree\/certificate\//);
+  assert.match(courses, /4 de março de 2025.*?desec-evasao\.jpg/);
+  assert.match(courses, /29 de agosto de 2023.*?desec-intro\.jpg/);
+  assert.equal((lists.join("").match(/Ver comprovante/g) ?? []).length, 6);
+  const link = html.match(/href="data:text\/plain[^"]+"/)?.[0];
+  assert.ok(link);
+  const resume = decodeURIComponent(link);
+  assert.match(resume, /LetsDefend/);
+  assert.match(resume, /Endpoint Receiver/);
+  assert.doesNotMatch(resume, /CompTIA SecurityX/);
+});
+
+test("the portfolio shows the lab screenshots and context in the relevant sections", async () => {
+  const html = await initialHTML();
+  assert.doesNotMatch(html, /Publicações selecionadas|Selected posts|#publicacoes/i);
+  for (const project of ["megazord", "scribrief"]) {
+    assert.equal((html.match(new RegExp('href="/projects/' + project + '-[^"]+\\.png"', "g")) ?? []).length, 3);
+  }
+  assert.match(html, /Demonstração com dados fictícios/);
+  assert.match(html, /808 em 900/);
+  assert.match(html, /nove dias/);
+  assert.match(html, /Syslog/);
+  assert.match(html, /Scribrief-OSS/);
 });
