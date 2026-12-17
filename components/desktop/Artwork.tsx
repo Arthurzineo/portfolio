@@ -1,6 +1,7 @@
 import {
   Activity,
-  Newspaper,
+  AudioLines,
+  Workflow,
   GraduationCap,
   Images,
   Network,
@@ -23,7 +24,9 @@ import {
 import type { Entry } from "./catalog";
 
 const symbols: Record<string, LucideIcon> = {
-  "ksc-receiver": Activity,
+  megazord: Workflow,
+  scribrief: AudioLines,
+  "endpoint-receiver": Activity,
   inoichi: Network,
   "recon-automation": Radar,
   "web-attack-detection": BrainCircuit,
@@ -32,7 +35,6 @@ const symbols: Record<string, LucideIcon> = {
   work: BriefcaseBusiness,
   badge: Award,
   cap: GraduationCap,
-  posts: Newspaper,
   gallery: Images,
   flask: FlaskConical,
   home: House,

@@ -7,7 +7,7 @@
 - Clique ou toque uma vez para abrir um arquivo ou pasta. Arraste um atalho para reorganizar a área de trabalho. Soltar em um lugar ocupado troca os dois ícones.
 - No computador, mova uma janela pela barra de título e redimensione pelo canto inferior direito. Um clique duplo no título alterna a maximização. Use o monitor do painel superior para mostrar ou restaurar a área de trabalho.
 - Ctrl+K ou Cmd+K abre a busca. Esc fecha o menu, a galeria ou a janela em primeiro plano.
-- O menu Aplicativos oferece uma versão em lista. Ela também está disponível em `#perfil` e é exibida sem JavaScript. Links como `#projetos`, `#pesquisa`, `#inoichi` e `#/ksc-receiver` abrem o conteúdo correspondente.
+- O menu Aplicativos oferece uma versão em lista. Ela também está disponível em `#perfil` e é exibida sem JavaScript. Links como `#projetos`, `#pesquisa`, `#inoichi` e `#megazord` abrem o conteúdo correspondente.
 - O navegador guarda localmente o idioma, o papel de parede e a posição dos ícones. As grades de celular e computador são independentes. Em Configurações, escolha **Organizar ícones** para voltar à disposição inicial.
 
 ## Terminal
@@ -20,7 +20,7 @@ tree
 cat Sobre mim.txt
 cd Projetos
 ls
-open KSC Receiver
+open Megazord
 cd ..
 whoami
 ```
@@ -42,7 +42,6 @@ Use Node.js 22.13 ou superior e Bash. Execute `npm ci` e depois `npm run dev`. O
 | --- | --- |
 | `content/portfolio.ts` | Perfil, contatos, projetos, histórico profissional e formação |
 | `content/credentials.ts` | Certificações, cursos, datas de emissão, comprovantes e links públicos |
-| `components/desktop/Posts.tsx` | Resumos de publicações selecionadas do autor no LinkedIn |
 | `content/experiment.ts` | Médias de F1 por base de teste e fontes versionadas |
 | `components/desktop/catalog.ts` | Pastas, arquivos, currículo e aliases de links antigos |
 | `components/desktop/Desktop.tsx` e `layout.ts` | Janelas, foco, grade e arraste |
@@ -54,8 +53,10 @@ Os resultados da pesquisa correspondem ao protocolo histórico LODO C com CatBoo
 
 O [documento histórico](docs/SYNAPSE-OS.md) registra a versão anterior e a origem dos componentes de terceiros.
 
-## Cursos, publicações e documentos
+## Projetos, cursos e documentos
 
-Os atalhos `#certificacoes`, `#cursos`, `#comprovantes` e `#publicacoes` abrem as respectivas janelas. Os comandos `cd Cursos`, `cat Cursos.txt` e `open Comprovantes` também acessam esse material. O currículo inclui somente certificações concluídas.
+Os atalhos `#certificacoes`, `#cursos`, `#comprovantes`, `#megazord` e `#scribrief` abrem as respectivas janelas. Os comandos `cd Cursos`, `cat Cursos.txt` e `open Comprovantes` também acessam esse material. O currículo inclui somente certificações concluídas.
 
-A seção usa os dados públicos do [perfil do autor no LinkedIn](https://br.linkedin.com/in/arthur-goncalves-security), o artigo sobre Security+ e CySA+ e a publicação sobre PenTest+. Os links para os documentos da Alura e do edX estão nas respectivas fichas. As imagens são locais. A prévia da PenTest+ é um recorte da publicação do autor que deixa de fora os identificadores do exame. Preserve a precisão das datas originais ao incluir credenciais.
+A seção usa os dados e publicações do [perfil do autor no LinkedIn](https://br.linkedin.com/in/arthur-goncalves-security). Os links para os documentos da Alura e do edX estão nas respectivas fichas. As imagens são locais. A prévia da PenTest+ omite os identificadores do exame. Os recortes de Evasão de Defesas e Introdução ao Pentest na Prática vieram do [validador da Desec](https://desecsecurity.com/valida-certificado) e omitem as chaves. Preserve a precisão das datas originais ao incluir credenciais.
+
+Os projetos Megazord e Scribrief usam três capturas de demonstração cada. O painel do INOICHI v3 vem do mesmo laboratório do Megazord. A pasta pública recebe apenas os recortes revisados. O Endpoint Receiver demonstra a normalização com um exemplo local fictício.

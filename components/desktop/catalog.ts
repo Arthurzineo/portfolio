@@ -1,5 +1,5 @@
 import { education, experience, profile, projects, research, type Lang } from "@/content/portfolio";
-import { article, certifications, courses, credentialText, issueDate } from "@/content/credentials";
+import { certifications, courses, credentialText } from "@/content/credentials";
 import { scores } from "@/content/experiment";
 
 export type Entry = {
@@ -16,7 +16,6 @@ export type Entry = {
     | "chart"
     | "sheet"
     | "project"
-    | "posts"
     | "gallery"
     | "badge"
     | "bin"
@@ -30,7 +29,7 @@ export type Entry = {
 
 export const shortcuts = ["about", "projects", "experience", "certifications", "research", "contact"];
 export const folders = ["home", "projects", "experience", "certifications", "courses", "research", "photos"];
-export const apps = ["terminal", "home", "about", "posts", "browser", "settings", "guide"];
+export const apps = ["terminal", "home", "about", "browser", "settings", "guide"];
 export const aliases: Record<string, string> = {
   inicio: "terminal",
   core: "terminal",
@@ -41,7 +40,6 @@ export const aliases: Record<string, string> = {
   formacao: "education",
   contato: "contact",
   cursos: "courses",
-  publicacoes: "posts",
   comprovantes: "evidence",
   proofs: "evidence",
   "software-engineering": "education",
@@ -67,7 +65,7 @@ export const fold = (s: string) =>
 export function catalog(lang: Lang) {
   const tr = (pt: string, en: string) => (lang === "pt" ? pt : en);
   const contact = [profile.contact.github, profile.contact.linkedin].join("\n");
-  const about = [
+  const aboutLines = [
     profile.name,
     "Security Engineering & AI Security",
     tr("Caxias do Sul, Brasil", "Caxias do Sul, Brazil"),
@@ -89,24 +87,19 @@ export function catalog(lang: Lang) {
       "I hold CompTIA Security+, CySA+, PenTest+ and SecAI+. I study language model security, threat modeling and AI governance.",
     ),
     "",
-    profile.contact.text[lang],
-    "",
-    contact,
-  ].join("\n");
+  ];
+  const closing = [profile.contact.text[lang], "", contact];
+  const community = tr(
+    "Na BSides São Paulo, acompanhei palestras e troquei experiências com o pessoal do GRIS da UFRJ.",
+    "At BSides São Paulo, I attended talks and exchanged ideas with members of GRIS at UFRJ.",
+  );
+  const about = [...aboutLines, community, "", ...closing].join("\n");
   const roleTexts = experience.map((r) =>
     [r.role[lang], r.org[lang], r.period[lang], "", r.description[lang]].join("\n"),
   );
-  const articleText = [
-    article.title[lang],
-    issueDate(article.date, lang),
-    "",
-    article.summary[lang],
-    "",
-    article.url,
-  ].join("\n");
   const courseSummary = courses.map((c) => credentialText(c, lang)).join("\n\n");
   const resume = [
-    about,
+    [...aboutLines, ...closing].join("\n"),
     tr("EXPERIÊNCIA", "EXPERIENCE"),
     ...roleTexts,
     tr("FORMAÇÃO", "EDUCATION"),
@@ -115,8 +108,6 @@ export function catalog(lang: Lang) {
     ...certifications.filter((c) => c.status !== "progress").map((c) => credentialText(c, lang)),
     tr("CURSOS E TRILHAS", "COURSES AND LEARNING PATHS"),
     courseSummary,
-    tr("PUBLICAÇÃO", "PUBLICATION"),
-    article.title[lang] + "\n" + article.url,
     tr("PROJETOS", "PROJECTS"),
     ...projects.map((p) => [p.title, p.description[lang], p.repository].filter(Boolean).join("\n")),
   ].join("\n\n");
@@ -144,7 +135,7 @@ export function catalog(lang: Lang) {
       kind: "text",
       parent: "home",
       text: about,
-      hint: profile.name,
+      hint: profile.name + " · BSides São Paulo",
     },
     { id: "projects", name: tr("Projetos", "Projects"), kind: "folder", symbol: "code", parent: "home" },
     { id: "experience", name: tr("Experiência", "Experience"), kind: "folder", symbol: "work", parent: "home" },
@@ -165,13 +156,6 @@ export function catalog(lang: Lang) {
     },
     { id: "contact", name: tr("Contato", "Contact"), kind: "contact", parent: "home", hint: "LinkedIn GitHub" },
     { id: "photos", name: tr("Fotos", "Photos"), kind: "folder", symbol: "photo", parent: "home" },
-    {
-      id: "posts",
-      name: tr("Publicações", "Posts"),
-      kind: "posts",
-      parent: "home",
-      hint: "LinkedIn · BSides São Paulo",
-    },
     { id: "resume", name: tr("Currículo.txt", "Resume.txt"), kind: "text", parent: "home", text: resume, hint: "CV" },
     {
       id: "education",
@@ -196,14 +180,6 @@ export function catalog(lang: Lang) {
       hint: tr("Galeria de certificados", "Certificate gallery"),
     },
     { id: "course-list", name: tr("Cursos.txt", "Courses.txt"), kind: "text", parent: "courses", text: courseSummary },
-    {
-      id: "article",
-      name: tr("Security+ e CySA+.txt", "Security+ and CySA+.txt"),
-      kind: "text",
-      parent: "research",
-      text: articleText,
-      hint: "LinkedIn · " + article.title[lang],
-    },
     {
       id: "experiment",
       name: tr("Resultados SQLi.html", "SQLi results.html"),
@@ -279,7 +255,7 @@ export function catalog(lang: Lang) {
         ]
           .filter(Boolean)
           .join(" · "),
-        text: credentialText(c, lang),
+        text: [credentialText(c, lang), c.experience?.[lang]].filter(Boolean).join("\n\n"),
       }),
     ),
     ...Object.entries(profile.portraits).map(

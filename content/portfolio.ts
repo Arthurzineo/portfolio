@@ -2,7 +2,14 @@
 export type Lang = "pt" | "en";
 export type Loc = Readonly<Record<Lang, string>>;
 
-export type ProjectId = "ksc-receiver" | "inoichi" | "recon-automation" | "web-attack-detection" | "openrmf";
+export type ProjectId =
+  | "megazord"
+  | "scribrief"
+  | "endpoint-receiver"
+  | "inoichi"
+  | "recon-automation"
+  | "web-attack-detection"
+  | "openrmf";
 
 export const profile = {
   name: "Arthur Gonçalves",
@@ -47,57 +54,125 @@ export type Project = {
   tags: readonly string[];
   images: readonly ProjectImage[];
   note?: Loc;
+  demo?: boolean;
 };
 
 export const projects: readonly Project[] = [
   {
-    id: "ksc-receiver",
-    title: "KSC Receiver",
-    category: { pt: "Integração de SIEM", en: "SIEM integration" },
+    id: "megazord",
+    title: "Megazord",
+    category: { pt: "Investigação de incidentes", en: "Incident investigation" },
     question: {
-      pt: "Como investigar eventos do Kaspersky diretamente no Wazuh?",
-      en: "How can analysts investigate Kaspersky events directly in Wazuh?",
+      pt: "O download foi bloqueado ou o arquivo chegou à estação?",
+      en: "Was the download blocked, or did the file reach the endpoint?",
     },
     description: {
-      pt: "Criei um protótipo em Go para receber eventos do Kaspersky Security Center por Syslog. Quando o Wazuh não reconhece um formato, o serviço usa IA para sugerir um decoder. Depois da revisão, os campos estruturados podem ser pesquisados no OpenSearch.",
-      en: "I built a prototype in Go that receives Kaspersky Security Center events over Syslog. When Wazuh does not recognize a format, the service uses AI to suggest a decoder. Reviewed fields become searchable in OpenSearch.",
+      pt: "No Megazord, integrei o INOICHI a um portal que reúne alertas de EDR, inventário do GLPI e logs do Wazuh. No caso Aurora, duas estações acessam o mesmo destino. O grafo conecta os registros e o relatório mostra os bloqueios e a resposta 403 do proxy. As evidências não confirmam execução do arquivo.",
+      en: "In Megazord, I integrated INOICHI into a portal that brings together EDR alerts, GLPI inventory and Wazuh logs. In the Aurora case, two endpoints contact the same destination. The graph connects the records and the report shows the blocks and the proxy’s 403 response. The evidence does not establish that the file ran.",
     },
-    tags: ["Go", "Syslog", "Wazuh", "OpenSearch", "AI"],
+    note: {
+      pt: "O gateway verifica as permissões de cada consulta. A IA usa ferramentas MCP com acesso delimitado, e o PostgreSQL preserva as evidências para que outro analista possa retomar o caso.",
+      en: "The gateway checks permissions for each query. The AI uses scoped MCP tools, and PostgreSQL stores the evidence so another analyst can resume the investigation.",
+    },
+    tags: ["React", "Node.js", "Go", "PostgreSQL", "MCP", "EDR", "Wazuh"],
+    demo: true,
     images: [
       {
-        src: "/ksc-receiver-events.png",
-        width: 550,
-        height: 448,
-        alt: { pt: "Listagem de eventos processados pelo KSC Receiver", en: "Events processed by KSC Receiver" },
-      },
-      {
-        src: "/ksc-receiver-artifact.png",
-        width: 824,
-        height: 500,
+        src: "/projects/megazord-aurora.png",
+        width: 1460,
+        height: 1192,
         alt: {
-          pt: "Tela de aprovação de artefato decoder no KSC Receiver",
-          en: "Decoder artifact approval screen in KSC Receiver",
+          pt: "Caso Aurora · Estações, ativos do GLPI e eventos do proxy no grafo de evidências.",
+          en: "Aurora case · Endpoints, GLPI assets and proxy events in the evidence graph.",
         },
       },
       {
-        src: "/ksc-receiver-decoder-session.png",
-        width: 509,
-        height: 550,
+        src: "/projects/megazord-edr.png",
+        width: 1458,
+        height: 402,
         alt: {
-          pt: "Sessão de decodificação e extração JSON no KSC Receiver",
-          en: "Decode session and JSON extraction in KSC Receiver",
+          pt: "Investigação EDR · Da abertura do navegador à quarentena de um arquivo de teste.",
+          en: "EDR investigation · From browser launch to quarantine of a test file.",
         },
       },
       {
-        src: "/ksc-receiver-event-review.png",
-        width: 344,
-        height: 538,
+        src: "/projects/megazord-relatorio.png",
+        width: 984,
+        height: 425,
         alt: {
-          pt: "Revisão de evento e histórico de tentativas no KSC Receiver",
-          en: "Event review and attempt history in KSC Receiver",
+          pt: "Relatório Aurora · Linha do tempo dos bloqueios e limites da conclusão.",
+          en: "Aurora report · Timeline of blocked requests and limits of the findings.",
         },
       },
     ],
+  },
+  {
+    id: "scribrief",
+    title: "Scribrief",
+    category: { pt: "IA aplicada a reuniões", en: "AI for meetings" },
+    question: {
+      pt: "Quem ficou responsável por cada decisão da reunião?",
+      en: "Who is responsible for each decision from the meeting?",
+    },
+    description: {
+      pt: "Desenvolvi o Scribrief para transformar gravações autorizadas em transcrições por falante, atas editáveis e mapas mentais. Quem revisa pode ouvir um trecho, corrigir a identificação de quem falou e registrar responsáveis e prazos.",
+      en: "I built Scribrief to turn authorized recordings into speaker transcripts, editable minutes and mind maps. Reviewers can play a segment, correct the speaker’s name and assign owners and deadlines.",
+    },
+    note: {
+      pt: "O processamento externo exige consentimento. O áudio é dividido em blocos com pontos de retomada, e cada setor pode definir limites para o consumo de IA.",
+      en: "External processing requires consent. Audio is split into resumable chunks, and each department can set limits on AI usage.",
+    },
+    repository: "https://github.com/Arthurzineo/Scribrief-OSS",
+    tags: ["React", "Django", "Celery", "FFmpeg", "PostgreSQL", "Valkey"],
+    demo: true,
+    images: [
+      {
+        src: "/projects/scribrief-transcricao.png",
+        width: 1600,
+        height: 1223,
+        alt: {
+          pt: "Transcrição · Revisão de falas com áudio sincronizado e identificação dos participantes.",
+          en: "Transcript · Reviewing speakers and their statements with synchronized audio.",
+        },
+      },
+      {
+        src: "/projects/scribrief-ata.png",
+        width: 662,
+        height: 814,
+        alt: {
+          pt: "Ata editável · Decisões, responsáveis e prazos do próximo trimestre.",
+          en: "Editable minutes · Decisions, owners and deadlines for the next quarter.",
+        },
+      },
+      {
+        src: "/projects/scribrief-mapa.png",
+        width: 1120,
+        height: 674,
+        alt: {
+          pt: "Mapa mental exportado · Prioridades, indicadores e próximos passos da reunião.",
+          en: "Exported mind map · Meeting priorities, metrics and next steps.",
+        },
+      },
+    ],
+  },
+  {
+    id: "endpoint-receiver",
+    title: "Endpoint Receiver",
+    category: { pt: "Integração de SIEM", en: "SIEM integration" },
+    question: {
+      pt: "Como investigar um alerta que o Wazuh recebe como texto bruto?",
+      en: "How can an analyst investigate an alert that reaches Wazuh as raw text?",
+    },
+    description: {
+      pt: "Na disciplina de Integração de Aplicações, desenvolvi uma prova de conceito em Go. O serviço recebe eventos da central de endpoints por Syslog e mantém as mensagens em cache antes de processá-las.",
+      en: "I built this proof of concept in Go for an application integration course. The service receives events from a central endpoint management system over Syslog and caches them before processing.",
+    },
+    note: {
+      pt: "Quando o formato é desconhecido, a IA sugere um decoder. O analista compara os campos extraídos com o registro original e revisa a regra antes de usá-la no Wazuh. Os campos estruturados podem então ser pesquisados no OpenSearch.",
+      en: "For unfamiliar formats, AI suggests a decoder. An analyst checks the extracted fields against the original event and reviews the rule before using it in Wazuh. The structured fields can then be searched in OpenSearch.",
+    },
+    tags: ["Go", "Syslog", "Wazuh", "OpenSearch", "AI"],
+    images: [],
   },
   {
     id: "inoichi",
@@ -113,12 +188,16 @@ export const projects: readonly Project[] = [
       en: "A visibility and response system for finding unprotected assets, correlating evidence, and supporting remediation.",
     },
     tags: ["Python", "Nmap", "OpenSearch", "Asset Security"],
+    demo: true,
     images: [
       {
-        src: "/inoichi-dashboard.png",
-        width: 1568,
-        height: 745,
-        alt: { pt: "Dashboard operacional do INOICHI", en: "INOICHI operational dashboard" },
+        src: "/projects/inoichi-painel.png",
+        width: 1466,
+        height: 610,
+        alt: {
+          pt: "INOICHI v3 · Cobertura dos endpoints, filas e processamento no laboratório integrado.",
+          en: "INOICHI v3 · Endpoint coverage, queues and processing in the integrated lab.",
+        },
       },
     ],
   },
@@ -157,7 +236,7 @@ export const projects: readonly Project[] = [
     },
     repository: "https://github.com/Arthurzineo/sqli-cross-dataset-generalization-clean",
     description: {
-      pt: "Estudo de generalização na detecção de SQL Injection com machine learning: treina detectores em um conjunto de bases e mede o desempenho em bases nunca vistas.",
+      pt: "Treino modelos para detectar SQL Injection e avalio o desempenho em bases que ficaram de fora do treinamento. Assim, consigo medir quanto o resultado muda com a origem dos dados.",
       en: "A study of generalization in machine-learning detection of SQL Injection: detectors are trained on a set of datasets and measured on datasets never seen.",
     },
     tags: ["Machine Learning", "SQL Injection", "Generalization", "Leave-one-dataset-out"],

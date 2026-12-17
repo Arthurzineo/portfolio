@@ -1,25 +1,21 @@
-import type { Loc, ProjectImage, Lang } from "./portfolio";
+import type { Loc, ProjectImage, ProjectId, Lang } from "./portfolio";
 
 export type Credential = {
   id: string;
   name: string;
   issuer: string;
   detail: Loc;
+  experience?: Loc;
+  project?: ProjectId;
   issued?: string;
   status?: "progress";
   proof?: ProjectImage;
   source?: { url: string; label: Loc };
 };
 
-export const article = {
+const comparison = {
   url: "https://pt.linkedin.com/pulse/comparando-security-e-cysa-aprendizados-de-cada-arthur-gon%C3%A7alves-cwmrc",
-  label: { pt: "Ler artigo no LinkedIn", en: "Read article on LinkedIn" },
-  title: { pt: "Comparando Security+ e CySA+", en: "Comparing Security+ and CySA+" },
-  date: "2025-08-25",
-  summary: {
-    pt: "Na Security+, usei simulados para descobrir quais fundamentos precisava revisar. Na CySA+, passei a aplicar essa base em cenários de investigação. No artigo, conto como organizei os estudos para cada exame e quais materiais usei.",
-    en: "For Security+, I used practice exams to identify gaps in my understanding of the fundamentals. For CySA+, I put that foundation to work in investigation scenarios. In the article, I share my study plan and the resources I used for both exams.",
-  },
+  label: { pt: "Como estudei para Security+ e CySA+", en: "How I studied for Security+ and CySA+" },
 };
 
 const verify = { pt: "Verificar com o emissor", en: "Verify with issuer" };
@@ -29,9 +25,14 @@ export const certifications: readonly Credential[] = [
     id: "secai",
     name: "CompTIA SecAI+",
     issuer: "CompTIA",
+    project: "openrmf",
+    experience: {
+      pt: "Na preparação, estudei como identificar ameaças a modelos de linguagem e avaliar o risco de sistemas de IA. No OpenRMF, exploro a parte de governança com o framework de riscos do NIST.",
+      en: "I studied how to identify threats to language models and assess AI system risks. My OpenRMF project explores governance using the NIST risk framework.",
+    },
     detail: {
-      pt: "Modelagem de ameaças para IA, segurança de modelos de linguagem, aprendizado de máquina adversarial e governança de sistemas de IA.",
-      en: "AI threat modeling, language model security, adversarial machine learning and governance of AI systems.",
+      pt: "Segurança de IA, modelagem de ameaças e aprendizado de máquina adversarial.",
+      en: "AI security, threat modeling and adversarial machine learning.",
     },
   },
   {
@@ -39,9 +40,13 @@ export const certifications: readonly Credential[] = [
     name: "CompTIA PenTest+",
     issuer: "CompTIA",
     issued: "2026-02-23",
+    experience: {
+      pt: "Para quem trabalha na defesa, o teste começa na contratação. Aprendi a delimitar o escopo, combinar as regras de engajamento e definir quais evidências cobrar no relatório para orientar as correções.",
+      en: "For a defender, the work starts when commissioning a test. I learned how to define its scope, agree on rules of engagement and specify what evidence the report should include to guide remediation.",
+    },
     detail: {
-      pt: "Planejamento, escopo e comunicação de resultados de testes de intrusão. Na defesa, uso essa perspectiva para avaliar riscos e priorizar correções.",
-      en: "Planning, scoping and reporting penetration tests. I apply this perspective to risk assessment and remediation priorities in defensive security.",
+      pt: "Planejamento e avaliação de testes de intrusão. Resultado de 808 em 900 pontos.",
+      en: "Penetration test planning and assessment. Score of 808 out of 900.",
     },
     proof: {
       src: "/credentials/pentest-preview.webp",
@@ -54,28 +59,37 @@ export const certifications: readonly Credential[] = [
     },
     source: {
       url: "https://pt.linkedin.com/posts/arthur-goncalves-security_cybersecurity-pentest-comptia-activity-7432769728009572352-yPvj",
-      label: { pt: "Ver publicação no LinkedIn", en: "View LinkedIn post" },
+      label: { pt: "Ver fonte no LinkedIn", en: "View source on LinkedIn" },
     },
   },
   {
     id: "cysa",
     name: "CompTIA CySA+",
     issuer: "CompTIA",
+    project: "endpoint-receiver",
+    experience: {
+      pt: "Durante três meses e meio, treinei com cenários de incidentes. A cada questão, precisava interpretar os indícios disponíveis e decidir qual ação tomar primeiro.",
+      en: "I spent three and a half months working through incident scenarios. Each exercise required interpreting the evidence and deciding what to do first.",
+    },
     detail: {
-      pt: "Análise de eventos de segurança, gestão de vulnerabilidades e resposta a incidentes.",
+      pt: "Análise de eventos, gestão de vulnerabilidades e resposta a incidentes.",
       en: "Security event analysis, vulnerability management and incident response.",
     },
-    source: article,
+    source: comparison,
   },
   {
     id: "security-plus",
     name: "CompTIA Security+",
     issuer: "CompTIA",
-    detail: {
-      pt: "Fundamentos de segurança, controles de acesso, gestão de riscos e proteção de infraestrutura. Exame SY0-701.",
-      en: "Security fundamentals, access controls, risk management and infrastructure protection. Exam SY0-701.",
+    experience: {
+      pt: "Usei um banco de mais de 2.000 questões da TestOut para identificar lacunas. Os erros dos simulados orientaram o que revisar ao longo de mais de um ano de preparação.",
+      en: "I used a TestOut bank of over 2,000 questions to find gaps. Practice exam mistakes guided my reviews throughout more than a year of preparation.",
     },
-    source: article,
+    detail: {
+      pt: "Fundamentos de segurança, controles de acesso e gestão de riscos. Exame SY0-701.",
+      en: "Security fundamentals, access controls and risk management. Exam SY0-701.",
+    },
+    source: comparison,
   },
   {
     id: "sophos",
@@ -104,23 +118,38 @@ export const courses: readonly Credential[] = [
     id: "letsdefend",
     name: "Web Attack Detection and Analysis",
     issuer: "LetsDefend",
+    project: "web-attack-detection",
+    experience: {
+      pt: "Ao longo de nove dias, investiguei alertas de SOC e registros de servidores web. Os laboratórios cobriram falhas de autenticação com JWT e SAML, desserialização insegura e casos envolvendo Log4Shell, Text4Shell e Spring4Shell.",
+      en: "Over nine days, I investigated SOC alerts and web server logs. Labs covered JWT and SAML authentication issues, insecure deserialization and cases involving Log4Shell, Text4Shell and Spring4Shell.",
+    },
     detail: {
-      pt: "Trilha prática de SOC. Investiguei alertas e logs de aplicações e servidores web em laboratórios sobre JWT, SAML, Log4Shell, Spring4Shell e desserialização insegura.",
-      en: "Hands-on SOC learning path. I investigated web application and server alerts and logs in labs covering JWT, SAML, Log4Shell, Spring4Shell and insecure deserialization.",
+      pt: "Trilha prática de detecção e análise de ataques a aplicações web.",
+      en: "Hands-on learning path in web application attack detection and analysis.",
     },
   },
   {
     id: "evasao",
-    name: "Evasão de Defesas Comando e Controle",
+    name: "Evasão de Defesas — Comando e Controle",
     issuer: "Desec Security",
-    issued: "2025-03",
+    issued: "2025-03-04",
     detail: {
-      pt: "Curso sobre evasão de mecanismos de defesa e infraestrutura de comando e controle.",
-      en: "Training in defense evasion and command-and-control infrastructure.",
+      pt: "Curso de 11 horas sobre evasão de mecanismos de defesa e infraestrutura de comando e controle.",
+      en: "11 hours of training in defense evasion and command-and-control infrastructure.",
+    },
+    proof: {
+      src: "/credentials/desec-evasao.jpg",
+      width: 1052,
+      height: 706,
+      alt: {
+        pt: "Certificado de Arthur Gonçalves em Evasão de Defesas, emitido pela Desec Security em março de 2025.",
+        en: "Arthur Gonçalves’s defense evasion course certificate, issued by Desec Security in March 2025.",
+      },
     },
   },
   {
     id: "smart-recon",
+    project: "recon-automation",
     name: "Smart Recon para Pentest",
     issuer: "Desec Security",
     issued: "2024-12-01",
@@ -162,10 +191,19 @@ export const courses: readonly Credential[] = [
     id: "intro-pentest",
     name: "Introdução ao Pentest na Prática",
     issuer: "Desec Security",
-    issued: "2023-08",
+    issued: "2023-08-29",
     detail: {
-      pt: "Introdução à metodologia e às etapas de um teste de intrusão.",
-      en: "Introduction to the methodology and stages of a penetration test.",
+      pt: "Curso de 2 horas sobre a metodologia e as etapas de um teste de intrusão.",
+      en: "A two-hour introduction to the methodology and stages of a penetration test.",
+    },
+    proof: {
+      src: "/credentials/desec-intro.jpg",
+      width: 1052,
+      height: 706,
+      alt: {
+        pt: "Certificado de Arthur Gonçalves em Introdução ao Pentest na Prática, emitido pela Desec Security em agosto de 2023.",
+        en: "Arthur Gonçalves’s introductory penetration testing course certificate, issued by Desec Security in August 2023.",
+      },
     },
   },
   {

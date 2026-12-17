@@ -16,14 +16,14 @@ import {
   Search,
   ZoomIn,
 } from "lucide-react";
-import { article, certifications, courses, evidence } from "@/content/credentials";
+import { certifications, courses, evidence } from "@/content/credentials";
 import { CredentialView, EvidenceView, ReadingCredentials } from "./Credentials";
 import { experience, profile, projects, type Project } from "@/content/portfolio";
 import { scores } from "@/content/experiment";
 import { Art } from "./Artwork";
 import { Experiment } from "./Experiment";
 import { Icon } from "./Icon";
-import { Posts } from "./Posts";
+import { ReceiverExample } from "./ReceiverExample";
 import { Lightbox } from "./Lightbox";
 import { galleryUI } from "./labels";
 import { fold, folders, type Files, type Open, type Entry } from "./catalog";
@@ -283,12 +283,6 @@ function Links({ fs, open, item }: Props) {
         <a href={profile.contact.github} target="_blank" rel="noreferrer">
           <Icon name="github" size={26} /> GitHub · Arthurzineo <ExternalLink />
         </a>
-        {browser && (
-          <a href={article.url} target="_blank" rel="noreferrer">
-            <Icon name="linkedin" size={26} />
-            {article.title[lang]} <ExternalLink />
-          </a>
-        )}
         {browser &&
           projects
             .filter((p) => p.repository)
@@ -300,10 +294,6 @@ function Links({ fs, open, item }: Props) {
               </a>
             ))}
       </div>
-      <button className="action" onClick={() => open("posts")}>
-        <Icon name="linkedin" size={17} />
-        {fs.get("posts").name}
-      </button>
       <DownloadFile item={fs.get("resume")} fs={fs} />
     </div>
   );
@@ -320,7 +310,7 @@ function ProjectView({ project, open, fs }: { project: Project; open: Open; fs: 
       <h2>{project.title}</h2>
       <h3>{project.question[lang]}</h3>
       <p>{project.description[lang]}</p>
-      {project.note && <p>{project.note[lang]}</p>}
+
       <ul className="tags">
         {project.tags.map((t) => (
           <li key={t}>{t}</li>
@@ -337,14 +327,32 @@ function ProjectView({ project, open, fs }: { project: Project; open: Open; fs: 
           {tr("Ver resultados", "View results")}
         </button>
       )}
-      <div className="shots">
-        {project.images.map((image, i) => (
-          <button key={image.src} onClick={() => setZoom(i)} title={image.alt[lang]}>
-            <Image unoptimized src={image.src} width={image.width} height={image.height} alt={image.alt[lang]} />
-            <ZoomIn size={22} />
-          </button>
-        ))}
-      </div>
+      {project.id === "endpoint-receiver" && <ReceiverExample fs={fs} />}
+      {project.demo && (
+        <p className="lab-label">{tr("Demonstração com dados fictícios", "Demo with simulated data")}</p>
+      )}
+      {project.images.length > 0 && (
+        <div className="shots">
+          {project.images.map((image, i) => (
+            <button key={image.src} onClick={() => setZoom(i)} title={image.alt[lang]}>
+              <Image unoptimized src={image.src} width={image.width} height={image.height} alt={image.alt[lang]} />
+              <ZoomIn size={19} />
+              {project.demo && <span aria-hidden="true">{image.alt[lang].split(" · ")[0]}</span>}
+            </button>
+          ))}
+        </div>
+      )}
+      {project.note && <p>{project.note[lang]}</p>}
+      {project.id === "megazord" && (
+        <button className="action" onClick={() => open("inoichi")}>
+          {tr("Ver inventário do INOICHI", "Explore INOICHI inventory")} →
+        </button>
+      )}
+      {project.id === "inoichi" && (
+        <button className="action" onClick={() => open("megazord")}>
+          {tr("Investigar no Megazord", "Investigate with Megazord")} →
+        </button>
+      )}
       {zoom !== null && (
         <Lightbox project={project} start={zoom} lang={lang} t={galleryUI[lang]} onClose={() => setZoom(null)} />
       )}
@@ -374,8 +382,6 @@ export function DocumentView(props: Props) {
       return <Links {...props} />;
     case "badge":
       return <CredentialView {...props} />;
-    case "posts":
-      return <Posts fs={fs} open={open} />;
     case "gallery":
       return <EvidenceView {...props} />;
     case "sheet":
@@ -473,6 +479,10 @@ export function PlainView({ fs, back }: { fs: Files; back: () => void }) {
         <section key={p.id} id={"list-" + p.id}>
           <h3>{p.title}</h3>
           <p>{p.description[lang]}</p>
+          {p.note && <p>{p.note[lang]}</p>}
+          {p.demo && (
+            <small className="lab-label">{tr("Demonstração com dados fictícios", "Demo with simulated data")}</small>
+          )}
           {p.repository && <a href={p.repository}>{tr("Código no GitHub", "Code on GitHub")}</a>}
           {p.images.map((im) => (
             <a key={im.src} href={im.src}>
@@ -497,11 +507,6 @@ export function PlainView({ fs, back }: { fs: Files; back: () => void }) {
       <h2>{fs.get("courses").name}</h2>
       <ReadingCredentials entries={courses} fs={fs} />
       <h2>{fs.get("research").name}</h2>
-      <section>
-        <h3>{article.title[lang]}</h3>
-        <p>{article.summary[lang]}</p>
-        <a href={article.url}>{article.label[lang]}</a>
-      </section>
       <Experiment lang={lang} />
     </article>
   );

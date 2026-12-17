@@ -75,6 +75,7 @@ export function CredentialView({ fs, open, item }: Props) {
         </div>
       </div>
       <p>{c.detail[lang]}</p>
+      {c.experience && <p>{c.experience[lang]}</p>}
       {image && (
         <button
           className="proof"
@@ -91,9 +92,9 @@ export function CredentialView({ fs, open, item }: Props) {
           {tr("Todos os comprovantes", "All certificates")}
         </button>
       )}
-      {c.id === "smart-recon" && (
-        <button className="action" onClick={() => open("recon-automation")}>
-          Recon Automation
+      {c.project && (
+        <button className="action" onClick={() => open(c.project!)}>
+          {tr("Projeto relacionado", "Related project")} · {fs.get(c.project).name} →
         </button>
       )}
       {!c.source && !image && c.status !== "progress" && (
@@ -116,6 +117,7 @@ export function ReadingCredentials({ entries, fs }: { entries: readonly Credenti
         <li key={c.id}>
           <strong>{c.name}</strong>
           <div>{credentialInfo(c, lang)}</div>
+          <p>{[c.detail[lang], c.experience?.[lang]].filter(Boolean).join(" ")}</p>
           {c.proof && <a href={c.proof.src}>{tr("Ver comprovante", "View certificate")}</a>}
           {c.source && <a href={c.source.url}>{c.source.label[lang]}</a>}
         </li>

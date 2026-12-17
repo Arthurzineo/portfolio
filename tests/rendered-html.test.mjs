@@ -53,7 +53,15 @@ test("the desktop and its shortcuts are present in the initial HTML", async () =
 test("the no-script reading view exposes projects, contacts, resume and research sources", async () => {
   const html = (await initialHTML()).match(/<article class="plain">[\s\S]*?<\/article>/)?.[0];
   assert.ok(html);
-  for (const project of ["ksc-receiver", "inoichi", "recon-automation", "web-attack-detection", "openrmf"]) {
+  for (const project of [
+    "megazord",
+    "scribrief",
+    "endpoint-receiver",
+    "inoichi",
+    "recon-automation",
+    "web-attack-detection",
+    "openrmf",
+  ]) {
     assert.ok(html.includes('id="list-' + project + '"'), project);
   }
   assert.match(html, /download="Currículo\.txt"/);
@@ -77,11 +85,26 @@ test("reading view distinguishes courses, completed credentials and the Security
   assert.match(courses, /Web Attack Detection and Analysis/);
   assert.match(courses, /courses\.edx\.org\/certificates\//);
   assert.match(courses, /cursos\.alura\.com\.br\/degree\/certificate\//);
-  assert.equal((lists.join("").match(/Ver comprovante/g) ?? []).length, 4);
+  assert.match(courses, /4 de março de 2025.*?desec-evasao\.jpg/);
+  assert.match(courses, /29 de agosto de 2023.*?desec-intro\.jpg/);
+  assert.equal((lists.join("").match(/Ver comprovante/g) ?? []).length, 6);
   const link = html.match(/href="data:text\/plain[^"]+"/)?.[0];
   assert.ok(link);
   const resume = decodeURIComponent(link);
   assert.match(resume, /LetsDefend/);
-  assert.match(resume, /KSC Receiver/);
+  assert.match(resume, /Endpoint Receiver/);
   assert.doesNotMatch(resume, /CompTIA SecurityX/);
+});
+
+test("the portfolio shows the lab screenshots and context in the relevant sections", async () => {
+  const html = await initialHTML();
+  assert.doesNotMatch(html, /Publicações selecionadas|Selected posts|#publicacoes/i);
+  for (const project of ["megazord", "scribrief"]) {
+    assert.equal((html.match(new RegExp('href="/projects/' + project + '-[^"]+\\.png"', "g")) ?? []).length, 3);
+  }
+  assert.match(html, /Demonstração com dados fictícios/);
+  assert.match(html, /808 em 900/);
+  assert.match(html, /nove dias/);
+  assert.match(html, /Syslog/);
+  assert.match(html, /Scribrief-OSS/);
 });
