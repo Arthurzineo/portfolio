@@ -216,7 +216,7 @@ summary::-webkit-details-marker {
 }
 .sky picture,
 .sky img,
-.sky svg {
+.sky > svg {
   width: 100%;
   height: 100%;
   position: absolute;
@@ -225,7 +225,7 @@ summary::-webkit-details-marker {
 .sky picture {
   mask-image: radial-gradient(ellipse 50% 50%, black 46%, transparent 100%);
 }
-.sky svg {
+.sky > svg {
   color: #e2d2c5aa;
 }
 .orbit {
