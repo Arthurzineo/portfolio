@@ -1,5 +1,5 @@
-import SynapseApp from "@/components/synapse/SynapseApp";
+import Desktop from "@/components/desktop/Desktop";
 
 export default function Home() {
-  return <SynapseApp />;
+  return <Desktop />;
 }

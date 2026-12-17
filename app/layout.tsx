@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { bootScript } from "@/lib/boot";
 import "@fontsource-variable/archivo/wdth.css";
+import "@fontsource-variable/jetbrains-mono";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -11,9 +12,9 @@ export const metadata: Metadata = {
     "codex-preview": "development",
   },
   icons: {
-    icon: "/mark.svg",
-    shortcut: "/mark.svg",
-    apple: "/icon.png?v=2",
+    icon: "/dragon.png",
+    shortcut: "/dragon.png",
+    apple: "/dragon.png",
   },
 };
 

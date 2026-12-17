@@ -1,34 +1,8 @@
 const strokes = {
   arrow: <path d="M5 19 19 5M6 5h13v13" />,
-  down: <path d="M12 3v17M5 13l7 7 7-7" />,
-  up: <path d="M12 21V4M5 11l7-7 7 7" />,
   left: <path d="M15 5l-7 7 7 7" />,
   right: <path d="M9 5l7 7-7 7" />,
-  plus: <path d="M3 12h18M12 3v18" />,
   close: <path d="M5 5l14 14M19 5 5 19" />,
-  menu: <path d="M2 8h20M2 16h20" />,
-  search: (
-    <>
-      <circle cx="10.5" cy="10.5" r="7.5" />
-      <path d="m16 16 5 5" />
-    </>
-  ),
-  pin: (
-    <>
-      <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1116 0Z" />
-      <circle cx="12" cy="10" r="2.7" />
-    </>
-  ),
-  map: (
-    <>
-      <circle cx="12" cy="4.5" r="2.5" />
-      <circle cx="4.5" cy="17.5" r="2.5" />
-      <circle cx="19.5" cy="17.5" r="2.5" />
-      <circle cx="12" cy="13" r="2" />
-      <path d="m10.5 6.5-5 8.5M13.5 6.5l5 8.5M7 18h10M12 7v4m-2 3-3 2m7-2 3 2" />
-    </>
-  ),
-  expand: <path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6" />,
   linkedin: (
     <path
       fill="currentColor"

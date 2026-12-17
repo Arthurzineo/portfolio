@@ -1,8 +1,9 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import type { Lang, Project } from "@/content/portfolio";
-import type { UI } from "@/content/ui";
+import type { UI } from "@/components/desktop/labels";
 import { Icon } from "./Icon";
 
 type Props = { project: Project; start: number; lang: Lang; t: UI; onClose: () => void };
@@ -45,7 +46,7 @@ export function Lightbox({ project, start, lang, t, onClose }: Props) {
           </button>
         </header>
         <a href={image.src} target="_blank" rel="noreferrer" title={t.enlarge}>
-          <img src={image.src} alt={image.alt[lang]} />
+          <Image unoptimized src={image.src} width={image.width} height={image.height} alt={image.alt[lang]} />
         </a>
         <footer>
           {count > 1 && (

@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { scores, tableBase } from "@/content/experiment";
 import { projectById, type Lang } from "@/content/portfolio";
-import { Icon } from "../os/Icon";
+import { Icon } from "./Icon";
 
 const labels = {
   pt: {

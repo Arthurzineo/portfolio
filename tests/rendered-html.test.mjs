@@ -33,20 +33,34 @@ test("renders development preview metadata", async () => {
   assert.match(await renderHome(), developmentPreviewMeta);
 });
 
-test("the complete portfolio is available before hydration without loading WebGL", async () => {
-  const html = (await renderHome()).replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "");
-  assert.equal((html.match(/<h1\b/g) ?? []).length, 1);
-  for (const id of ["inicio", "projetos", "pesquisa", "experiencia", "certificacoes", "contato"]) {
-    assert.ok(html.includes('id="' + id + '"'), id);
-    assert.ok(html.includes('href="#' + id + '"'), id);
+async function initialHTML() {
+  return (await renderHome()).replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, "");
+}
+
+test("the desktop and its shortcuts are present in the initial HTML", async () => {
+  const html = await initialHTML();
+  for (const id of ["about", "projects", "research", "experience", "certifications", "contact", "bin"]) {
+    assert.ok(html.includes('data-icon="' + id + '"'), id);
   }
+  assert.match(html, /data-window="terminal"/);
+  assert.match(html, /<h1>Arthur Gonçalves<\/h1>/);
+  assert.match(html, /fastfetch/);
+  assert.match(html, /Sobre mim\.txt/);
+  assert.match(html, /<img[^>]+dragon\.webp/);
+  assert.doesNotMatch(html, /<canvas|NeuralScene|horizon\.webp/);
+});
+
+test("the no-script reading view exposes projects, contacts, resume and research sources", async () => {
+  const html = (await initialHTML()).match(/<article class="plain">[\s\S]*?<\/article>/)?.[0];
+  assert.ok(html);
   for (const project of ["ksc-receiver", "inoichi", "recon-automation", "web-attack-detection", "openrmf"]) {
-    assert.ok(html.includes('id="' + project + '"'), project);
+    assert.ok(html.includes('id="list-' + project + '"'), project);
   }
-  assert.doesNotMatch(html, /<canvas|<link[^>]+NeuralScene/);
+  assert.match(html, /download="Currículo\.txt"/);
   assert.match(html, /href="https:\/\/github.com\/Arthurzineo\/inoichi"/);
+  assert.match(html, /href="https:\/\/www.linkedin.com\/in\/arthur-goncalves-security"/);
   assert.match(html, /figure_lodo_RAW\.csv/);
   assert.match(html, /figure_lodo_CANONICALIZED\.csv/);
   assert.match(html, /CompTIA SecAI\+/);
-  assert.match(html, /<img[^>]+horizon\.webp/);
+  assert.match(html, /Universidade de Caxias do Sul/);
 });
