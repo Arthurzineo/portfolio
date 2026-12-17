@@ -65,7 +65,10 @@ test("the no-script reading view exposes projects, contacts, resume and research
     assert.ok(html.includes('id="list-' + project + '"'), project);
   }
   assert.match(html, /download="Currículo\.txt"/);
-  assert.match(html, /href="https:\/\/github.com\/Arthurzineo\/inoichi"/);
+  const inventory = html.match(/<section id="list-inoichi">[\s\S]*?<\/section>/)?.[0];
+  assert.ok(inventory);
+  assert.match(inventory, /INOICHI v3 é o módulo de inventário do Megazord/);
+  assert.doesNotMatch(inventory, /github\.com/i);
   assert.match(html, /href="https:\/\/www.linkedin.com\/in\/arthur-goncalves-security"/);
   assert.match(html, /figure_lodo_RAW\.csv/);
   assert.match(html, /figure_lodo_CANONICALIZED\.csv/);
@@ -93,6 +96,8 @@ test("reading view distinguishes courses, completed credentials and the Security
   const resume = decodeURIComponent(link);
   assert.match(resume, /LetsDefend/);
   assert.match(resume, /Endpoint Receiver/);
+  assert.match(resume, /INOICHI v3/);
+  assert.doesNotMatch(resume, /github\.com\/[^/\s]+\/inoichi/i);
   assert.doesNotMatch(resume, /CompTIA SecurityX/);
 });
 

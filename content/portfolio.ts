@@ -176,18 +176,17 @@ export const projects: readonly Project[] = [
   },
   {
     id: "inoichi",
-    title: "INOICHI",
-    category: { pt: "Segurança de endpoints", en: "Endpoint security" },
+    title: "INOICHI v3",
+    category: { pt: "Módulo do Megazord", en: "Megazord module" },
     question: {
       pt: "Quais máquinas estão na rede, mas ficaram sem proteção?",
       en: "Which machines are on the network without protection?",
     },
-    repository: "https://github.com/Arthurzineo/inoichi",
     description: {
-      pt: "O INOICHI reúne descobertas de rede no OpenSearch e ajuda a identificar ativos sem antivírus ou EDR ativo para priorizar a correção.",
-      en: "A visibility and response system for finding unprotected assets, correlating evidence, and supporting remediation.",
+      pt: "O INOICHI v3 é o módulo de inventário do Megazord. Ele cruza os ativos do GLPI com os registros da central de endpoints para identificar máquinas sem proteção e acompanhar a correção do agente.",
+      en: "INOICHI v3 is the inventory module in Megazord. It compares GLPI assets with central endpoint records to identify unprotected devices and track agent remediation.",
     },
-    tags: ["Python", "Nmap", "OpenSearch", "Asset Security"],
+    tags: ["Megazord", "GLPI", "EDR", "Redis"],
     demo: true,
     images: [
       {
