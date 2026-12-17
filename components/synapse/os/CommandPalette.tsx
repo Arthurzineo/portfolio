@@ -3,28 +3,49 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { Selection } from "@/content/graph";
 import { areas, certifications, experience, projects, type Lang } from "@/content/portfolio";
-import type { UI } from "@/content/ui";
+import { areaLabel, type UI } from "@/content/ui";
 import { setLang, type Mode } from "@/lib/stores";
 
 type Entry = { key: string; label: string; hint: string; kind: string; run: () => void };
 
-const fold = (s: string) =>
-  s
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[̀-ͯ]/g, "");
+const fold = (s: string) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
 
-function buildIndex(lang: Lang, t: UI, mode: Mode, canNeural: boolean, onMode: (m: Mode) => void, go: (s: Selection) => void): Entry[] {
+function buildIndex(
+  lang: Lang,
+  t: UI,
+  mode: Mode,
+  canNeural: boolean,
+  onMode: (m: Mode) => void,
+  go: (s: Selection) => void,
+): Entry[] {
   const technologies = new Map<string, typeof projects>();
   for (const p of projects) for (const tag of p.tags) technologies.set(tag, [...(technologies.get(tag) ?? []), p]);
   return [
-    ...projects.map((p) => ({ key: `p:${p.id}`, label: p.title, hint: p.description[lang], kind: t.kindProject, run: () => go(p.id) })),
-    ...areas.map((a) => ({ key: `a:${a.id}`, label: a.name, hint: a.summary[lang], kind: t.kindArea, run: () => go(a.id) })),
+    ...projects.map((p) => ({
+      key: `p:${p.id}`,
+      label: p.title,
+      hint: p.description[lang],
+      kind: t.kindProject,
+      run: () => go(p.id),
+    })),
+    ...areas.map((a) => ({
+      key: `a:${a.id}`,
+      label: areaLabel(a.id, t),
+      hint: a.summary[lang],
+      kind: t.kindArea,
+      run: () => go(a.id),
+    })),
     { key: "about", label: t.about, hint: "Arthur Gonçalves", kind: t.kindArea, run: () => go("about") },
     ...[...technologies].flatMap(([tag, list]) =>
       list.map((p) => ({ key: `t:${tag}:${p.id}`, label: tag, hint: p.title, kind: t.kindTech, run: () => go(p.id) })),
     ),
-    ...certifications.map((c) => ({ key: `c:${c.name}`, label: c.name, hint: c.detail, kind: t.kindCert, run: () => go(c.status === "done" ? c.id : "certifications") })),
+    ...certifications.map((c) => ({
+      key: `c:${c.name}`,
+      label: c.name,
+      hint: c.detail,
+      kind: t.kindCert,
+      run: () => go(c.status === "done" ? c.id : "certifications"),
+    })),
     ...experience.map((r) => ({
       key: `r:${r.id}`,
       label: r.role[lang],
@@ -41,13 +62,24 @@ function buildIndex(lang: Lang, t: UI, mode: Mode, canNeural: boolean, onMode: (
   ];
 }
 
-type Props = { lang: Lang; t: UI; mode: Mode; canNeural: boolean; onMode: (m: Mode) => void; onGo: (s: Selection) => void; onClose: () => void };
+type Props = {
+  lang: Lang;
+  t: UI;
+  mode: Mode;
+  canNeural: boolean;
+  onMode: (m: Mode) => void;
+  onGo: (s: Selection) => void;
+  onClose: () => void;
+};
 
 export function CommandPalette({ lang, t, mode, canNeural, onMode, onGo, onClose }: Props) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(0);
-  const index = useMemo(() => buildIndex(lang, t, mode, canNeural, onMode, onGo), [lang, t, mode, canNeural, onMode, onGo]);
+  const index = useMemo(
+    () => buildIndex(lang, t, mode, canNeural, onMode, onGo),
+    [lang, t, mode, canNeural, onMode, onGo],
+  );
   const results = useMemo(() => {
     const q = fold(query.trim());
     if (!q) return index.filter((e) => !e.key.startsWith("t:") && !e.key.startsWith("r:") && !e.key.startsWith("c:"));
@@ -59,6 +91,7 @@ export function CommandPalette({ lang, t, mode, canNeural, onMode, onGo, onClose
   useEffect(() => {
     const el = dialog.current;
     if (el && !el.open) el.showModal();
+    return () => el?.close();
   }, []);
 
   useEffect(() => {
@@ -67,6 +100,7 @@ export function CommandPalette({ lang, t, mode, canNeural, onMode, onGo, onClose
 
   const run = (entry: Entry | undefined) => {
     if (!entry) return;
+    dialog.current?.close();
     onClose();
     entry.run();
   };
@@ -76,7 +110,7 @@ export function CommandPalette({ lang, t, mode, canNeural, onMode, onGo, onClose
       ref={dialog}
       className="palette"
       aria-label={t.search}
-      onClose={onClose}
+      onCancel={onClose}
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}

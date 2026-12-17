@@ -1,8 +1,7 @@
 /**
  * Single source of truth for every piece of professional content on the site.
  * Both the neural interface and Focus Mode read from here, so nothing has to
- * be kept in sync by hand. Everything below was carried over from the previous
- * portfolio; nothing here is generated or estimated.
+ * be kept in sync by hand. The experiment excerpt is sourced in content/experiment.ts.
  *
  * OWNER REVIEW: entries marked `review` should be confirmed before publishing.
  */
@@ -29,8 +28,8 @@ export const profile = {
   handle: "Dr4g0nR00t",
   role: { pt: "Security Engineering e AI Security", en: "Security Engineering and AI Security" } as Loc,
   intro: {
-    pt: "Construo defesas, automações e sistemas inteligentes para ambientes reais.",
-    en: "I build defenses, automation, and intelligent systems for real-world environments.",
+    pt: "Desenvolvo ferramentas de detecção e resposta a incidentes e pesquiso como a IA identifica ataques web.",
+    en: "I build tools for threat detection and incident response, and study how AI detects web attacks.",
   } as Loc,
   motto: "Security is a process, not a product.",
   mottoAuthor: "Bruce Schneier",
@@ -41,9 +40,10 @@ export const profile = {
   ] as readonly Loc[],
   contact: {
     text: {
-      pt: "Estou aberto a oportunidades e conversas sobre Security Engineering, AI Security, detecção, automação e pesquisa aplicada.",
-      en: "I am open to opportunities and conversations about Security Engineering, AI Security, detection, automation, and applied research.",
+      pt: "Estou aberto a oportunidades e colaborações em engenharia de segurança, IA e pesquisa aplicada.",
+      en: "I’m open to opportunities and collaborations in security engineering, AI security, and applied research.",
     } as Loc,
+    github: "https://github.com/Arthurzineo",
     linkedin: "https://www.linkedin.com/in/arthur-goncalves-security",
   },
   portraits: {
@@ -145,6 +145,9 @@ export type Project = {
   id: ProjectId;
   title: string;
   description: Loc;
+  question: Loc;
+  category: Loc;
+  repository?: string;
   tags: readonly string[];
   images: readonly ProjectImage[];
   note?: Loc;
@@ -156,8 +159,10 @@ export const projects: readonly Project[] = [
   {
     id: "ksc-receiver",
     title: "KSC Receiver",
+    category: { pt: "Integração de SIEM", en: "SIEM integration" },
+    question: { pt: "Como investigar eventos do Kaspersky diretamente no Wazuh?", en: "How can analysts investigate Kaspersky events directly in Wazuh?" },
     description: {
-      pt: "Pipeline assistido por IA para transformar logs do Kaspersky Security Center em decoders e eventos pesquisáveis no Wazuh/OpenSearch.",
+      pt: "O KSC Receiver usa IA para sugerir decoders a partir dos logs do Kaspersky Security Center. Após a revisão, os eventos ficam disponíveis para busca no Wazuh e no OpenSearch.",
       en: "An AI-assisted pipeline that transforms Kaspersky Security Center logs into decoders and searchable Wazuh/OpenSearch events.",
     },
     tags: ["Python", "Wazuh", "OpenSearch", "AI"],
@@ -175,8 +180,11 @@ export const projects: readonly Project[] = [
   {
     id: "inoichi",
     title: "INOICHI",
+    category: { pt: "Segurança de endpoints", en: "Endpoint security" },
+    question: { pt: "Quais máquinas estão na rede, mas ficaram sem proteção?", en: "Which machines are on the network without protection?" },
+    repository: "https://github.com/Arthurzineo/inoichi",
     description: {
-      pt: "Sistema de visibilidade e resposta para identificar ativos sem proteção, correlacionar evidências e apoiar ações de remediação.",
+      pt: "O INOICHI reúne descobertas de rede no OpenSearch e ajuda a identificar ativos sem antivírus ou EDR ativo para priorizar a correção.",
       en: "A visibility and response system for finding unprotected assets, correlating evidence, and supporting remediation.",
     },
     tags: ["Python", "Nmap", "OpenSearch", "Asset Security"],
@@ -189,8 +197,10 @@ export const projects: readonly Project[] = [
   {
     id: "recon-automation",
     title: "Recon Automation",
+    category: { pt: "Automação", en: "Automation" },
+    question: { pt: "Como comparar descobertas de ferramentas que geram saídas diferentes?", en: "How can we compare findings across tools with different output formats?" },
     description: {
-      pt: "Orquestração em Go de ferramentas de reconhecimento, parsers estruturados e armazenamento de resultados para análise contínua.",
+      pt: "Um serviço em Go coordena a execução das ferramentas, padroniza os resultados e mantém um histórico para análise.",
       en: "Go-based orchestration for reconnaissance tools, structured parsers, and continuous analysis storage.",
     },
     tags: ["Go", "Nmap", "httpx", "Docker"],
@@ -208,6 +218,9 @@ export const projects: readonly Project[] = [
   {
     id: "web-attack-detection",
     title: "Web Attack Detection",
+    category: { pt: "Pesquisa aplicada", en: "Applied research" },
+    question: { pt: "O detector reconhece o ataque ou apenas os padrões da base de treino?", en: "Does the model recognize attacks or just patterns in the training data?" },
+    repository: "https://github.com/Arthurzineo/sqli-cross-dataset-generalization-clean",
     description: {
       pt: "Estudo de generalização na detecção de SQL Injection com machine learning: treina detectores em um conjunto de bases e mede o desempenho em bases nunca vistas.",
       en: "A study of generalization in machine-learning detection of SQL Injection: detectors are trained on a set of datasets and measured on datasets never seen.",
@@ -223,6 +236,8 @@ export const projects: readonly Project[] = [
   {
     id: "openrmf",
     title: "OpenRMF",
+    category: { pt: "Governança de IA", en: "AI governance" },
+    question: { pt: "Como acompanhar os riscos de sistemas de IA em um só lugar?", en: "How can we track AI system risks in one place?" },
     // Corrected by the owner on 2026-11-14: it manages the NIST AI RMF, it is not an agent orchestrator.
     description: {
       pt: "Plataforma open source para gerenciar o padrão NIST AI Risk Management Framework (AI RMF).",
@@ -385,12 +400,12 @@ export const research = {
     en: "The central question is whether a SQL Injection detector keeps working outside the data it was trained on.",
   } as Loc,
   datasets: {
-    pt: "Cinco bases: três externas, uma real coletada por mim e uma sintética, gerada simulando ataques em laboratório próprio.",
-    en: "Five datasets: three external, one real dataset I collected, and one synthetic, generated by simulating attacks in my own lab.",
+    pt: "No experimento LODO C, cada uma das sete bases serve como teste uma vez. As demais são usadas para treinar o modelo.",
+    en: "In the LODO C experiment, each of the seven datasets serves as the test set once. The remaining datasets are used for training.",
   } as Loc,
   protocol: [
-    { pt: "Reunir as cinco bases de dados", en: "Gather the five datasets" },
-    { pt: "Treinar o detector em quatro delas", en: "Train the detector on four of them" },
+    { pt: "Reunir as sete bases de dados", en: "Gather the seven datasets" },
+    { pt: "Treinar o detector em seis delas", en: "Train the detector on six of them" },
     { pt: "Testar na base que ficou de fora", en: "Test on the one left out" },
     { pt: "Repetir até cada base ter sido a de teste", en: "Repeat until each dataset has been the test set" },
   ] as readonly Loc[],
@@ -400,8 +415,8 @@ export const research = {
     en: "Evaluation focused on precision, recall, F1-score, and AUC-PR.",
   } as Loc,
   publication: {
-    pt: "Após a conclusão e publicação do artigo, esta seção será atualizada com o link de acesso.",
-    en: "After the article is completed and published, this section will be updated with a direct access link.",
+    pt: "Código e tabelas disponíveis no GitHub.",
+    en: "Code and tables are available on GitHub.",
   } as Loc,
 } as const;
 

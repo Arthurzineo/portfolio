@@ -1,219 +1,202 @@
 "use client";
 
-/**
- * Focus Mode: the whole portfolio as one conventional, fast, accessible page.
- * No WebGL, no motion dependency. This is also what the server renders, so the
- * content is in the HTML for crawlers and for browsers without JavaScript.
- */
-import React, { lazy, Suspense, useEffect, useRef } from "react";
-import { areaById, courses, profile, projects, type Lang } from "@/content/portfolio";
+import {
+  certifications,
+  courses,
+  degrees,
+  experience,
+  issuerOf,
+  ISSUER_LOGO,
+  profile,
+  projects,
+  type Lang,
+  type Project,
+} from "@/content/portfolio";
 import type { UI } from "@/content/ui";
-import { CareerAxis, CertCards, Decrypted, Education, ProjectGallery, ResearchBlock, RoleList, Tags, type OpenImage } from "../content/blocks";
+import type { OpenImage } from "../content/blocks";
+import { Icon } from "../os/Icon";
+import { Horizon } from "./Horizon";
+import { Experiment } from "./Experiment";
 
-const ProfileCard = lazy(() => import("@/components/reactbits/ProfileCard"));
+type Props = { lang: Lang; t: UI; webgl: boolean; onOpenImage: OpenImage };
 
-type Props = { lang: Lang; t: UI; webgl: boolean; hydrated: boolean; onOpenImage: OpenImage };
-
-/**
- * "Build on scroll": every element marked data-build starts in a hidden state (see globals.css) and gets
- * data-inview the first time it enters the viewport, which plays its entrance once. Without JavaScript or
- * with reduced motion nothing is hidden, so the content is always there.
- */
-function useBuildOnScroll() {
-  const root = useRef<HTMLElement>(null);
-  useEffect(() => {
-    const el = root.current;
-    if (!el) return;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (!entry.isIntersecting) continue;
-          entry.target.setAttribute("data-inview", "");
-          observer.unobserve(entry.target);
-        }
-      },
-      { rootMargin: "0px 0px -12% 0px", threshold: 0.05 },
-    );
-    el.querySelectorAll("[data-build]").forEach((node) => observer.observe(node));
-    return () => observer.disconnect();
-  }, []);
-  return root;
+function SectionTitle({ index, title }: { index: string; title: string }) {
+  return (
+    <h2>
+      <span className="number">{index}</span>
+      {title}
+    </h2>
+  );
 }
 
-export function FocusMode({ lang, t, webgl, hydrated, onOpenImage }: Props) {
-  const root = useBuildOnScroll();
+function Case({ project, index, lang, t, onOpenImage }: Omit<Props, "webgl"> & { project: Project; index: number }) {
+  const p = project;
   return (
-    <main className="focus" id="content" ref={root}>
-      <div className="focus-progress" aria-hidden="true" />
-      {hydrated && !webgl ? <p className="notice">{t.noWebgl}</p> : null}
-
-      <section className="focus-hero" id="inicio" aria-labelledby="focus-name">
-        <div>
-          <h1 id="focus-name" data-build="wipe">
-            <span>{profile.name}</span>
-          </h1>
-          <p className="focus-role" data-build="" style={{ "--i": 2 } as React.CSSProperties}>
-            {profile.role[lang]}
-          </p>
-          <p className="lede">
-            <Decrypted text={profile.intro[lang]} />
-          </p>
-          <ul className="signals">
-            {profile.signals.map((s) => (
-              <li key={s.en}>{s[lang]}</li>
+    <details className="case" id={p.id} open={index === 0}>
+      <summary>
+        <span className="case-number">0{index + 1}</span>
+        <span className="case-title">{p.title}</span>
+        <span className="category">{p.category[lang]}</span>
+        <span className="plus">
+          <Icon name="plus" />
+        </span>
+      </summary>
+      <div className="case-body">
+        <div className="case-info">
+          <h3>{p.question[lang]}</h3>
+          <p>{p.description[lang]}</p>
+          {p.note && <p>{p.note[lang]}</p>}
+          <ul className="tags" aria-label={t.technologies}>
+            {p.tags.map((tag) => (
+              <li key={tag}>{tag}</li>
             ))}
           </ul>
-          <nav className="focus-nav" aria-label={t.areasNav}>
-            <a href="#projetos">{t.projects}</a>
-            <a href="#experiencia">{t.experience}</a>
-            <a href="#certificacoes">{t.certifications}</a>
-            <a href="#pesquisa">{t.research}</a>
-            <a href="#contato">{t.contact}</a>
-          </nav>
+          {p.repository && (
+            <a className="inline-link" href={p.repository} target="_blank" rel="noreferrer">
+              <Icon name="github" />
+              {t.code}
+              <Icon name="arrow" size={16} />
+            </a>
+          )}
         </div>
-        <div className="focus-profile" data-build="right">
-          <Suspense fallback={<img src={profile.portraits.standing} alt={profile.portraitAlt[lang]} width={960} height={1200} />}>
-            <ProfileCard
-              avatarUrl={profile.portraits.standing}
-              miniAvatarUrl={profile.portraits.headshot}
-              name={profile.name}
-              title={profile.role[lang]}
-              handle={profile.handle}
-              status=""
-              contactText="LinkedIn"
-              onContactClick={() => window.open(profile.contact.linkedin, "_blank", "noopener,noreferrer")}
-              backdropColor="#0c121b"
-              radius={10}
-              holo={0.55}
-              glare={0.4}
-              tiltStrength={9}
+        {p.images.length ? (
+          <div className="shots">
+            {p.images.map((image, i) => (
+              <a
+                key={image.src}
+                href={image.src}
+                target="_blank"
+                rel="noreferrer"
+                onClick={(e) => {
+                  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                  e.preventDefault();
+                  onOpenImage(p, i);
+                }}
+                aria-label={`${t.enlarge} · ${image.alt[lang]}`}
+              >
+                <img src={image.src} alt={image.alt[lang]} loading="lazy" decoding="async" />
+                {i === 0 && (
+                  <span>
+                    <Icon name="expand" size={18} />
+                  </span>
+                )}
+              </a>
+            ))}
+          </div>
+        ) : (
+          <a className="study-link" href="#pesquisa">
+            <span>SQLi / CatBoost</span>
+            <strong>
+              Leave-one-
+              <br />
+              dataset-out
+            </strong>
+            <span>
+              {t.viewResearch} <Icon name="down" size={17} />
+            </span>
+          </a>
+        )}
+      </div>
+    </details>
+  );
+}
+
+export function FocusMode({ lang, t, webgl, onOpenImage }: Props) {
+  return (
+    <main className="portfolio" id="content" tabIndex={-1}>
+      <Horizon lang={lang} t={t} webgl={webgl} />
+      <section id="projetos" className="chapter frame" aria-label={t.projects} tabIndex={-1}>
+        <SectionTitle index="01" title={t.featured} />
+        {projects.map((project, index) => (
+          <Case key={project.id} {...{ project, index, lang, t, onOpenImage }} />
+        ))}
+      </section>
+      <section id="pesquisa" className="chapter frame" aria-label={t.research} tabIndex={-1}>
+        <SectionTitle index="02" title={t.applied} />
+        <Experiment lang={lang} />
+      </section>
+      <section id="experiencia" className="chapter frame" aria-label={t.experience} tabIndex={-1}>
+        <SectionTitle index="03" title={t.career} />
+        <div className="career">
+          <figure>
+            <img
+              src={profile.portraits.desk}
+              alt={profile.portraitAlt[lang]}
+              width={960}
+              height={1200}
+              loading="lazy"
             />
-          </Suspense>
+            <figcaption id="formacao" tabIndex={-1}>
+              <span className="small-title">{t.education}</span>
+              {degrees.map((d) => (
+                <div id={d.id} key={d.id}>
+                  <h3>{d.name[lang]}</h3>
+                  <p>{d.detail[lang]}</p>
+                </div>
+              ))}
+            </figcaption>
+          </figure>
+          <ol className="timeline">
+            {experience.map((role) => (
+              <li key={role.id}>
+                <span className="small-title">{role.period[lang]}</span>
+                <h3>{role.role[lang]}</h3>
+                <p className="org">{role.org[lang]}</p>
+                <p>{role.description[lang]}</p>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
-
-      <section id="projetos" data-build="rule" aria-labelledby="focus-projects">
-        <header className="focus-head">
-          <h2 id="focus-projects" data-build="wipe">
-            <span>{t.projects}</span>
-          </h2>
-          <p>
-            <Decrypted text={areaById.projects.summary[lang]} />
-          </p>
-        </header>
-        <div className="focus-projects">
-          {projects.map((project) => (
-            <article key={project.id} id={project.id} data-build="rule">
-              <div data-build="left">
-                <h3>{project.title}</h3>
-                <p>
-                  <Decrypted text={project.description[lang]} />
-                </p>
-                {project.note ? <p className="quiet">{project.note[lang]}</p> : null}
-                <Tags tags={project.tags} label={t.technologies} />
-                <ul className="reasons">
-                  {project.links.map((link) => (
-                    <li key={link.area}>
-                      <strong>{areaById[link.area].name}</strong>
-                      {link.why[lang]}
-                    </li>
-                  ))}
-                </ul>
+      <section id="certificacoes" className="chapter frame" aria-label={t.certifications} tabIndex={-1}>
+        <SectionTitle index="04" title={t.certifications} />
+        <ul className="credentials">
+          {certifications.map((cert) => (
+            <li key={cert.id} id={cert.id} tabIndex={-1}>
+              <div>
+                <img src={ISSUER_LOGO[issuerOf(cert)]} alt={issuerOf(cert)} loading="lazy" />
+                <span data-done={cert.status === "done"}>{cert.status === "done" ? t.done : t.progress}</span>
               </div>
-              <div data-build="right" style={{ "--i": 1 } as React.CSSProperties}>
-                <ProjectGallery project={project} lang={lang} t={t} onOpen={onOpenImage} />
-              </div>
-            </article>
+              <h3>{cert.name}</h3>
+              <p>{cert.detail}</p>
+            </li>
+          ))}
+        </ul>
+        <div id="cursos" className="course">
+          <span className="small-title">{t.courses}</span>
+          {courses.map((c) => (
+            <a key={c.id} id={c.id} className="inline-link" href="#recon-automation">
+              {c.name}
+              <Icon name="arrow" size={16} />
+            </a>
           ))}
         </div>
       </section>
-
-      <section id="experiencia" data-build="rule" aria-labelledby="focus-experience">
-        <header className="focus-head">
-          <h2 id="focus-experience" data-build="wipe">
-            <span>{t.experience}</span>
-          </h2>
-          <p>
-            <Decrypted text={areaById.experience.summary[lang]} />
-          </p>
-        </header>
-        <div className="focus-split">
-          <div>
-            <CareerAxis lang={lang} />
-            <Education lang={lang} t={t} />
+      <section id="contato" className="outro" aria-label={t.contact}>
+        <div className="frame">
+          <div className="specialties">
+            <span className="dash" />
+            {t.contact}
           </div>
-          <RoleList lang={lang} decrypt />
-        </div>
-      </section>
-
-      <section id="certificacoes" data-build="rule" aria-labelledby="focus-certs">
-        <header className="focus-head">
-          <h2 id="focus-certs" data-build="wipe">
-            <span>{t.certifications}</span>
-          </h2>
-          <p>
-            <Decrypted text={areaById.certifications.summary[lang]} />
-          </p>
-        </header>
-        <CertCards t={t} />
-        <div className="focus-courses">
-          <h3>{t.courses}</h3>
-          <ul>
-            {courses.map((course) => (
-              <li key={course.id}>
-                <strong>{course.name}</strong> {course.detail[lang]}
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      <section id="pesquisa" data-build="rule" aria-labelledby="focus-research">
-        <header className="focus-head">
-          <h2 id="focus-research" data-build="wipe">
-            <span>{t.research}</span>
-          </h2>
-          <p>
-            <Decrypted text={areaById.research.summary[lang]} />
-          </p>
-        </header>
-        <ResearchBlock lang={lang} t={t} />
-      </section>
-
-      <section className="focus-contact" id="contato" data-build="rule" aria-labelledby="focus-contact">
-        <div className="focus-profile focus-profile-start" data-build="left">
-          <Suspense fallback={<img src={profile.portraits.monitors} alt="" width={960} height={1200} loading="lazy" />}>
-            <ProfileCard
-              avatarUrl={profile.portraits.monitors}
-              miniAvatarUrl={profile.portraits.headshot}
-              name={profile.name}
-              title={profile.role[lang]}
-              handle={profile.handle}
-              status=""
-              contactText="LinkedIn"
-              onContactClick={() => window.open(profile.contact.linkedin, "_blank", "noopener,noreferrer")}
-              backdropColor="#0c121b"
-              radius={10}
-              holo={0.55}
-              glare={0.4}
-              tiltStrength={9}
-            />
-          </Suspense>
-        </div>
-        <div>
-          <h2 id="focus-contact" data-build="wipe">
-            <span>{t.contactTitle}</span>
-          </h2>
-          <p>
-            <Decrypted text={profile.contact.text[lang]} />
-          </p>
-          <a className="action" href={profile.contact.linkedin} target="_blank" rel="noreferrer">
-            {t.linkedin}
-          </a>
-          <blockquote className="motto">
-            <p>“{profile.motto}”</p>
-            <cite>{profile.mottoAuthor}</cite>
-          </blockquote>
+          <h2>{t.talk}</h2>
+          <p>{profile.contact.text[lang]}</p>
+          <div className="intro-actions">
+            <a className="primary" href={profile.contact.linkedin} target="_blank" rel="noreferrer">
+              {t.linkedin}
+              <Icon name="arrow" />
+            </a>
+            <a className="social" href={profile.contact.github} aria-label="GitHub" target="_blank" rel="noreferrer">
+              <Icon name="github" size={21} />
+            </a>
+          </div>
+          <footer>
+            <span>
+              © Arthur Gonçalves <span className="handle">/ {profile.handle}</span>
+            </span>
+            <a href="#inicio">
+              {t.toTop} <Icon name="up" size={16} />
+            </a>
+          </footer>
         </div>
       </section>
     </main>

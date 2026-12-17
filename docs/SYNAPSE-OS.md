@@ -1,5 +1,7 @@
 # Synapse OS
 
+> Historical design notes from November 2026. See the [README](../README.md) for current navigation, build and verification.
+
 Redesign of the portfolio as a neural interface (direction A, "Cortex Orbital").
 Base commit: `3bae8d3`. Branch: `redesign/synapse-os`.
 

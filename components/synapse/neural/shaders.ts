@@ -155,8 +155,8 @@ void main() {
 }`;
 
 export const PALETTE = {
-  obsidian: "#080C12",
+  obsidian: "#08090b",
   ice: "#E8F0F5",
-  cyan: "#64E4DC",
-  violet: "#7D6BF1",
+  cyan: "#ff793e",
+  violet: "#cb5242",
 } as const;

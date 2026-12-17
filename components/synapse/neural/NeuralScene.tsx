@@ -36,7 +36,7 @@ type Quality = "high" | "low";
 type View = { zoom: number; yaw: number; pitch: number };
 const ZOOM_MIN = 0.6;
 const ZOOM_MAX = 3.4;
-/** `clock` is the intro time in seconds, advanced by Rig with clamped frame deltas so a slow first frame (shader compilation) cannot skip the opening. */
+/** `clock` is the intro time in seconds, advanced by Rig after shader compilation. */
 type Shared = { reduced: boolean; density: number; clock: { current: number } };
 /** Screen position and radius of every node, written by Rig each frame and read by Backdrop. */
 type GlowBuffer = { current: Float32Array };
@@ -46,19 +46,10 @@ const AXIS_X = new THREE.Vector3(1, 0, 0);
 const smooth = (t: number) => t * t * (3 - 2 * t);
 const clamp01 = (t: number) => Math.min(1, Math.max(0, t));
 
-/**
- * Opening sequence ("Neural Awakening"), in seconds from the first frame:
- * 0.0-1.8 empty, while the top bar, the portrait, the name, the text and the buttons enter;
- * 1.8-2.5 the core fades in as one packed, bright mass;
- * 2.5-4.1 it bursts outward to the authored positions, with a flash and a shockwave;
- * 2.7-4.6 neurons unfold and the connections trace out; 4.0-4.8 names fade in, once everything has settled.
- * The whole graph scales uniformly from the origin, so filaments stay attached to their nodes throughout.
- */
-/** Nothing is drawn for this long, so the interface has started to appear before the core does. */
-const LEAD = 1.8;
-/** The burst happens at this time. Before it, the core fades in and charges. */
-const CHARGE = LEAD + 0.7;
-const INTRO_SECONDS = 4.9;
+/** The map expands immediately, without waiting for a separate hero introduction. */
+const LEAD = 0;
+const CHARGE = 0.18;
+const INTRO_SECONDS = 2.1;
 const intro = {
   burst: (t: number) =>
     t < CHARGE ? 0.06 * smooth(clamp01((t - LEAD) / (CHARGE - LEAD))) : 0.06 + 0.94 * (1 - Math.pow(2, -10 * clamp01((t - CHARGE) / 1.6))),
@@ -68,7 +59,7 @@ const intro = {
   shock: (t: number) => clamp01((t - CHARGE) / 1.5),
   flash: (t: number) => Math.exp(-Math.pow((t - CHARGE - 0.05) / 0.22, 2)),
   // Names wait until the burst has settled, so they never show while the nodes are still bunched together.
-  labels: (t: number) => smooth(clamp01((t - CHARGE - 1.5) / 0.8)),
+  labels: (t: number) => smooth(clamp01((t - CHARGE - 0.55) / 0.32)),
 };
 
 function useColors() {
@@ -404,15 +395,15 @@ function Rig({ selection, reduced, shift, lift, labels, glow, clockRef, viewRef,
 
   useFrame((state, dt) => {
     const camera = state.camera as THREE.PerspectiveCamera;
-    // The first frame compiles the shaders and can stall for a while. The opening starts on the second
-    // frame, so that stall is not counted and the interface entrance stays in step with the scene.
+    // The first frame can stall during compilation. A demand-driven scene may only draw
+    // once, so always position the camera and labels on that frame with reduced motion.
     frameCount.current += 1;
-    if (frameCount.current < 2) return;
+    if (!reduced && frameCount.current < 2) return;
     if (!started.current) {
       started.current = true;
       onReady?.();
     }
-    clockRef.current += Math.min(dt, 1 / 12);
+    clockRef.current += dt;
     // Expose the phase of the opening on <html>, for styling and for tests.
     const phase = reduced || clockRef.current > CHARGE + 1.6 ? "settled" : clockRef.current > CHARGE ? "burst" : clockRef.current > LEAD ? "core" : "lead";
     if (!ambient && document.documentElement.dataset.scene !== phase) document.documentElement.dataset.scene = phase;

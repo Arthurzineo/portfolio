@@ -103,7 +103,7 @@ export const edges: readonly GraphEdge[] = [
 export const nodeById = Object.fromEntries(nodes.map((n) => [n.id, n])) as Record<NodeId, GraphNode>;
 
 export function isNodeId(value: string): value is NodeId {
-  return value in nodeById;
+  return Object.hasOwn(nodeById, value);
 }
 
 export function nodeOf(selection: Selection): NodeId {

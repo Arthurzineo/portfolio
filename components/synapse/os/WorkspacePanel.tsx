@@ -2,7 +2,7 @@
 
 import { itemById, items, nodeById, nodeOf, panelConnections, type ItemId, type NodeId, type Selection } from "@/content/graph";
 import { areaById, certifications, profile, projectById, projects, type AreaId, type Lang, type ProjectId } from "@/content/portfolio";
-import type { UI } from "@/content/ui";
+import { areaLabel, ui, type UI } from "@/content/ui";
 import { lazy, Suspense } from "react";
 import { CareerAxis, CertCard, CertStatus, Decrypted, Education, ProjectGallery, ResearchBlock, RoleList, Tags, type OpenImage } from "../content/blocks";
 
@@ -39,7 +39,7 @@ function Connections({ id, lang, t, onSelect }: { id: NodeId; lang: Lang; t: UI;
   );
 }
 
-const nodeLabel = (id: NodeId, lang: Lang) => (nodeById[id].kind === "item" ? itemById[id as ItemId].title[lang] : nodeById[id].label);
+const nodeLabel = (id: NodeId, lang: Lang) => (nodeById[id].kind === "item" ? itemById[id as ItemId].title[lang] : nodeById[id].kind === "area" ? areaLabel(id as AreaId, ui[lang]) : nodeById[id].label);
 
 function About({ lang, t, onSelect }: { lang: Lang; t: UI; onSelect: Props["onSelect"] }) {
   return (
@@ -75,11 +75,11 @@ function AreaContent({ id, ...rest }: { id: AreaId } & Omit<Props, "selection">)
         // Decorative sweep for the detection area. It shows no data and is hidden from assistive tech.
         <div className="panel-radar" aria-hidden="true">
           <Suspense fallback={null}>
-            <Radar color="#64E4DC" backgroundColor="#0a0f17" speed={0.7} scale={1.7} brightness={1.4} intro={false} ringCount={4} targets={5} clutter={0.2} glow={0.5} gridOpacity={0.5} mouseInteraction={false} />
+            <Radar color="#ff793e" backgroundColor="#0a0f17" speed={0.7} scale={1.7} brightness={1.4} intro={false} ringCount={4} targets={5} clutter={0.2} glow={0.5} gridOpacity={0.5} mouseInteraction={false} />
           </Suspense>
         </div>
       ) : null}
-      <h2>{area.name}</h2>
+      <h2>{areaLabel(area.id, t)}</h2>
       <p className="lede">{area.summary[lang]}</p>
       {id === "projects" ? (
         <ul className="connections">
@@ -117,6 +117,7 @@ function ProjectContent({ id, lang, t, onSelect, onOpenImage }: { id: ProjectId 
         <Decrypted text={project.description[lang]} />
       </p>
       {project.note ? <p className="quiet">{project.note[lang]}</p> : null}
+      {project.repository && <a className="inline-link" href={project.repository} target="_blank" rel="noreferrer">{t.code} ↗</a>}
       <Tags tags={project.tags} label={t.technologies} />
       <ProjectGallery project={project} lang={lang} t={t} onOpen={onOpenImage} />
       {id === "web-attack-detection" ? <ResearchBlock lang={lang} t={t} /> : null}
@@ -206,7 +207,7 @@ export function WorkspacePanel(props: Props) {
           <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
             <path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
           </svg>
-          {parent === "core" ? t.home : parent === "projects" ? t.allProjects : nodeById[parent as NodeId].label}
+          {parent === "core" ? t.home : parent === "projects" ? t.allProjects : nodeLabel(parent as NodeId, lang)}
         </button>
       </div>
       {/* key restarts the content transition whenever the selection changes */}
