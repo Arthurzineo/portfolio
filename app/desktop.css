@@ -814,7 +814,7 @@ img {
   }
   .mountains {
     background-image: url(/blue-compact.webp);
-    background-position: calc(85.55% - 18.9vw) 50%;
+    background-position: max(100%, 85.55% - 18.9vw) 50%;
   }
   .panel {
     padding: 0 3px;

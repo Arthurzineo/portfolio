@@ -363,7 +363,7 @@ export default function Desktop() {
                   <div className="client">
                     {win.id === "terminal" ? (
                       <Terminal
-                        active={active && !menu && !plain && !context && !s.mobile}
+                        active={ready && active && !menu && !plain && !context && !s.mobile}
                         fs={fs}
                         open={open}
                         close={() => close("terminal")}
