@@ -76,8 +76,8 @@ export function catalog(lang: Lang) {
     profile.intro[lang],
     "",
     tr(
-      "Trabalho na Universidade de Caxias do Sul com segurança de endpoints, integração de eventos de SIEM e automação de tarefas de defesa.",
-      "I work at the University of Caxias do Sul on endpoint security, SIEM integrations and defensive automation.",
+      `Sou ${experience[0].role.pt} na ${experience[0].org.pt}. Minha experiência inclui segurança de endpoints, integração de eventos de SIEM e automação de tarefas de defesa.`,
+      `I work as a ${experience[0].role.en} at ${experience[0].org.en}. My background includes endpoint security, SIEM integrations and defensive automation.`,
     ),
     "",
     tr(

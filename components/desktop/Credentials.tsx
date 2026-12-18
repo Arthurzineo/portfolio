@@ -17,10 +17,20 @@ function Source({ entry, lang }: { entry: Credential; lang: Lang }) {
   ) : null;
 }
 
-function Proofs({ fs, initial, close }: { fs: Files; initial: number; close: () => void }) {
+function Proofs({
+  fs,
+  initial,
+  close,
+  items = evidence,
+}: {
+  fs: Files;
+  initial: number;
+  close: () => void;
+  items?: typeof evidence;
+}) {
   return (
     <Lightbox
-      project={{ title: fs.get("evidence").name, images: evidence.map((e) => e.image) }}
+      project={{ title: fs.get("evidence").name, images: items.map((e) => e.image) }}
       start={initial}
       lang={fs.lang}
       t={galleryUI[fs.lang]}
@@ -32,13 +42,27 @@ function Proofs({ fs, initial, close }: { fs: Files; initial: number; close: () 
 export function EvidenceView({ fs, open, item }: Props) {
   const [zoom, setZoom] = useState<number | null>(null);
   const { lang, tr } = fs;
+  const groups = {
+    all: evidence,
+    certifications: evidence.filter(({ credential }) => fs.get(credential.id).parent === "certifications"),
+    courses: evidence.filter(({ credential }) => fs.get(credential.id).parent === "courses"),
+  };
+  const [filter, setFilter] = useState<keyof typeof groups>("all");
+  const filtered = groups[filter];
   return (
     <div className="reader scroll certificates">
       <div className="location">
         <button onClick={() => open("certifications")}>{fs.get("certifications").name}</button> / {item.name}
       </div>
+      <div className="proof-filters" role="group" aria-label={tr("Filtrar imagens", "Filter images")}>
+        {(["all", "certifications", "courses"] as const).map((key) => (
+          <button key={key} className="action" aria-pressed={filter === key} onClick={() => setFilter(key)}>
+            {key === "all" ? tr("Todas", "All") : fs.get(key).name} ({groups[key].length})
+          </button>
+        ))}
+      </div>
       <div className="evidence">
-        {evidence.map(({ credential: c, image }, i) => (
+        {filtered.map(({ credential: c, image }, i) => (
           <section key={image.src}>
             <button
               className="proof"
@@ -52,11 +76,14 @@ export function EvidenceView({ fs, open, item }: Props) {
               {image === c.reverse ? tr("Redes · Cursos da trilha", "Networking · Course list") : c.name}{" "}
               <span aria-hidden="true">→</span>
             </button>
-            <small>{c.issuer}</small>
+            <small>
+              {c.issuer}
+              {c.issued && " · " + c.issued.slice(0, 4)}
+            </small>
           </section>
         ))}
       </div>
-      {zoom !== null && <Proofs fs={fs} initial={zoom} close={() => setZoom(null)} />}
+      {zoom !== null && <Proofs fs={fs} items={filtered} initial={zoom} close={() => setZoom(null)} />}
     </div>
   );
 }

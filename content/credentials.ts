@@ -26,6 +26,7 @@ export const certifications: readonly Credential[] = [
     id: "secai",
     name: "CompTIA SecAI+",
     issuer: "CompTIA",
+    issued: "2026-07-13",
     project: "openrmf",
     experience: {
       pt: "Na preparação, estudei como identificar ameaças a modelos de linguagem e avaliar o risco de sistemas de IA. No OpenRMF, exploro a parte de governança com o framework de riscos do NIST.",
@@ -34,6 +35,15 @@ export const certifications: readonly Credential[] = [
     detail: {
       pt: "Segurança de IA, modelagem de ameaças e aprendizado de máquina adversarial.",
       en: "AI security, threat modeling and adversarial machine learning.",
+    },
+    proof: {
+      src: "/credentials/secai.jpg",
+      width: 430,
+      height: 421,
+      alt: {
+        pt: "Certificado de Arthur Gonçalves em CompTIA SecAI+.",
+        en: "Arthur Gonçalves’s CompTIA SecAI+ certificate.",
+      },
     },
   },
   {
@@ -67,14 +77,24 @@ export const certifications: readonly Credential[] = [
     id: "cysa",
     name: "CompTIA CySA+",
     issuer: "CompTIA",
+    issued: "2025-08-06",
     project: "endpoint-receiver",
     experience: {
-      pt: "Durante três meses e meio, treinei com cenários de incidentes. A cada questão, precisava interpretar os indícios disponíveis e decidir qual ação tomar primeiro.",
-      en: "I spent three and a half months working through incident scenarios. Each exercise required interpreting the evidence and deciding what to do first.",
+      pt: "Em três meses e meio, dediquei mais de 100 horas à preparação e criei mais de 20 mapas mentais para revisar os temas mais difíceis. Nos cenários de incidentes, eu precisava interpretar os indícios disponíveis e decidir qual ação tomar primeiro.",
+      en: "Over three and a half months, I spent more than 100 hours studying and made over 20 mind maps to review difficult topics. Each exercise required interpreting the evidence and deciding what to do first.",
     },
     detail: {
-      pt: "Análise de eventos, gestão de vulnerabilidades e resposta a incidentes.",
-      en: "Security event analysis, vulnerability management and incident response.",
+      pt: "Análise de eventos, gestão de vulnerabilidades e resposta a incidentes. Obtive 811 de 900 pontos no exame CS0-003.",
+      en: "Security event analysis, vulnerability management and incident response. I scored 811 out of 900 on the CS0-003 exam.",
+    },
+    proof: {
+      src: "/credentials/cysa.jpg",
+      width: 426,
+      height: 410,
+      alt: {
+        pt: "Certificado de Arthur Gonçalves em CompTIA CySA+.",
+        en: "Arthur Gonçalves’s CompTIA CySA+ certificate.",
+      },
     },
     source: comparison,
   },
@@ -82,6 +102,7 @@ export const certifications: readonly Credential[] = [
     id: "security-plus",
     name: "CompTIA Security+",
     issuer: "CompTIA",
+    issued: "2025-03-12",
     experience: {
       pt: "Usei um banco de mais de 2.000 questões da TestOut para identificar lacunas. Os erros dos simulados orientaram o que revisar ao longo de mais de um ano de preparação.",
       en: "I used a TestOut bank of over 2,000 questions to find gaps. Practice exam mistakes guided my reviews throughout more than a year of preparation.",
@@ -89,6 +110,15 @@ export const certifications: readonly Credential[] = [
     detail: {
       pt: "Fundamentos de segurança, controles de acesso e gestão de riscos. Exame SY0-701.",
       en: "Security fundamentals, access controls and risk management. Exam SY0-701.",
+    },
+    proof: {
+      src: "/credentials/security.jpg",
+      width: 426,
+      height: 458,
+      alt: {
+        pt: "Certificado de Arthur Gonçalves em CompTIA Security+.",
+        en: "Arthur Gonçalves’s CompTIA Security+ certificate.",
+      },
     },
     source: comparison,
   },
@@ -119,6 +149,7 @@ export const courses: readonly Credential[] = [
     id: "letsdefend",
     name: "Web Attack Detection and Analysis",
     issuer: "LetsDefend",
+    issued: "2026-03-12",
     project: "web-attack-detection",
     experience: {
       pt: "Ao longo de nove dias, investiguei alertas de SOC e registros de servidores web. Os laboratórios cobriram falhas de autenticação com JWT e SAML, desserialização insegura e casos envolvendo Log4Shell, Text4Shell e Spring4Shell.",
@@ -127,6 +158,15 @@ export const courses: readonly Credential[] = [
     detail: {
       pt: "Trilha prática de detecção e análise de ataques a aplicações web.",
       en: "Hands-on learning path in web application attack detection and analysis.",
+    },
+    proof: {
+      src: "/credentials/letsdefend.jpg",
+      width: 1280,
+      height: 904,
+      alt: {
+        pt: "Certificado de Arthur Gonçalves em Web Attack Detection and Analysis (LetsDefend).",
+        en: "Arthur Gonçalves’s Web Attack Detection and Analysis (LetsDefend) certificate.",
+      },
     },
   },
   {
@@ -168,14 +208,43 @@ export const courses: readonly Credential[] = [
     },
   },
   {
+    id: "febraban",
+    name: "Cyber Academy 2024",
+    issuer: "FEBRABAN · Deloitte",
+    issued: "2024-10-11",
+    detail: {
+      pt: "Concluí 40 horas de formação no Laboratório de Segurança Cibernética da FEBRABAN, em parceria com a Deloitte. Estudei ameaças cibernéticas, segurança de redes e comunicações e gestão de identidades e acessos (IAM).",
+      en: "I completed 40 hours of training at FEBRABAN’s Cybersecurity Lab in partnership with Deloitte. Topics included cyber threats, network and communications security, and identity and access management (IAM).",
+    },
+    proof: {
+      src: "/credentials/febraban.jpg",
+      width: 1121,
+      height: 794,
+      alt: {
+        pt: "Certificado de Arthur Gonçalves em Cyber Academy 2024 (FEBRABAN e Deloitte).",
+        en: "Arthur Gonçalves’s Cyber Academy 2024 (FEBRABAN and Deloitte) certificate.",
+      },
+    },
+  },
+  {
     id: "google-cybersecurity",
     name: "Google Cybersecurity Certificate",
     issuer: "Google · Coursera",
-    issued: "2023-12",
+    issued: "2023-12-31",
     detail: {
-      pt: "Programa profissional do Google em fundamentos de cibersegurança, análise de riscos e operações de segurança.",
-      en: "Google professional program in cybersecurity fundamentals, risk analysis and security operations.",
+      pt: "Nos oito cursos do programa, usei Linux, SQL e Python para analisar dados de segurança. Também pratiquei a detecção e a investigação de incidentes com ferramentas de SIEM e sistemas de detecção de intrusão (IDS).",
+      en: "Across eight courses, I used Linux, SQL and Python to analyze security data. I also practiced detecting and investigating incidents using SIEM tools and intrusion detection systems (IDS).",
     },
+    proof: {
+      src: "/credentials/google-cybersecurity.jpg",
+      width: 1772,
+      height: 928,
+      alt: {
+        pt: "Certificado de Arthur Gonçalves em Google Cybersecurity.",
+        en: "Arthur Gonçalves’s Google Cybersecurity certificate.",
+      },
+    },
+    source: { url: "https://www.coursera.org/account/accomplishments/professional-cert/W9VVTRZ28BYH", label: verify },
   },
   {
     id: "csharp",
@@ -210,10 +279,23 @@ export const courses: readonly Credential[] = [
     id: "nginx",
     name: "NGINX",
     issuer: "Alura",
-    issued: "2023-04",
+    issued: "2023-04-17",
     detail: {
-      pt: "Servidor web, proxy reverso e API gateway com NGINX.",
-      en: "Using NGINX as a web server, reverse proxy and API gateway.",
+      pt: "Concluí as 40 atividades sobre o uso do NGINX como servidor web, proxy reverso e gateway de APIs. Carga horária estimada de 6 horas.",
+      en: "I completed all 40 activities on using NGINX as a web server, reverse proxy and API gateway. Estimated study time was six hours.",
+    },
+    proof: {
+      src: "/credentials/nginx.jpg",
+      width: 726,
+      height: 512,
+      alt: {
+        pt: "Certificado de Arthur Gonçalves em NGINX (Alura).",
+        en: "Arthur Gonçalves’s NGINX (Alura) certificate.",
+      },
+    },
+    source: {
+      url: "https://cursos.alura.com.br/certificate/arthur-mariante134/nginx-servidor-web-proxy-reverso-api-gateway",
+      label: verify,
     },
   },
   {
@@ -250,13 +332,23 @@ export const courses: readonly Credential[] = [
   },
   {
     id: "workspace",
-    name: "Google Workspace Administration",
+    name: "Google Workspace Administrator",
     issuer: "Google · Coursera",
-    issued: "2021-10",
+    issued: "2021-10-26",
     detail: {
-      pt: "Administração de ambientes Google Workspace.",
-      en: "Administration of Google Workspace environments.",
+      pt: "Formação de cinco cursos sobre administração de usuários, recursos e serviços do Google Workspace, governança de dados, segurança e resolução de problemas.",
+      en: "Five courses on managing Google Workspace users, resources and services, data governance, security and troubleshooting.",
     },
+    proof: {
+      src: "/credentials/google-workspace.jpg",
+      width: 1772,
+      height: 928,
+      alt: {
+        pt: "Certificado de Arthur Gonçalves em Google Workspace Administrator.",
+        en: "Arthur Gonçalves’s Google Workspace Administrator certificate.",
+      },
+    },
+    source: { url: "https://www.coursera.org/account/accomplishments/specialization/DQTBT5PJXUWN", label: verify },
   },
   {
     id: "uwashington",

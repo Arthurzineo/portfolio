@@ -483,6 +483,16 @@
 .paper-mark {
   color: var(--accent);
 }
+.proof-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 16px;
+}
+.proof-filters .action {
+  margin: 0;
+  padding: 7px 10px;
+}
 .evidence {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -496,6 +506,17 @@
 }
 .evidence .proof img {
   height: clamp(110px, 22cqw, 210px);
+}
+@container (min-width:660px) {
+  .evidence {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@container (max-width:480px) {
+  .proof-filters .action {
+    font-size: 12px;
+    padding: 8px 6px;
+  }
 }
 .reading-credentials li {
   padding: 15px 0;

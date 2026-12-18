@@ -198,10 +198,25 @@ export type Role = {
 
 export const experience: readonly Role[] = [
   {
+    id: "ucs-analyst",
+    start: 2026,
+    end: null,
+    period: { pt: "dez/2026 — presente", en: "Dec 2026 — present" },
+    role: {
+      pt: "Analista de Cibersegurança e Infraestrutura Júnior",
+      en: "Junior Cybersecurity and Infrastructure Analyst",
+    },
+    org: { pt: "Fundação Universidade de Caxias do Sul (FUCS)", en: "Fundação Universidade de Caxias do Sul (FUCS)" },
+    description: {
+      pt: "Tempo integral · Presencial em Caxias do Sul, RS.",
+      en: "Full-time · On-site in Caxias do Sul, Brazil.",
+    },
+  },
+  {
     id: "ucs-senior",
     start: 2025,
-    end: null,
-    period: { pt: "set/2025 — presente", en: "Sep 2025 — present" },
+    end: 2026,
+    period: { pt: "set/2025 — dez/2026", en: "Sep 2025 — Dec 2026" },
     role: { pt: "Técnico de TI Sênior", en: "Senior IT Technician" },
     org: { pt: "Fundação Universidade de Caxias do Sul (FUCS)", en: "Fundação Universidade de Caxias do Sul (FUCS)" },
     description: {
