@@ -42,6 +42,7 @@ test("the desktop and its shortcuts are present in the initial HTML", async () =
   for (const id of ["about", "projects", "research", "experience", "certifications", "contact", "bin"]) {
     assert.ok(html.includes('data-icon="' + id + '"'), id);
   }
+  assert.match(html, /class="desktop peak"/);
   assert.match(html, /data-window="terminal"/);
   assert.match(html, /<h1>Arthur Gonçalves<\/h1>/);
   assert.match(html, /fastfetch/);

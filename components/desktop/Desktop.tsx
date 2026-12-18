@@ -22,7 +22,12 @@ import {
   type Point,
 } from "./layout";
 
-const wallpapers = ["mountains", "waves", "night"];
+const wallpapers = [
+  { id: "peak", pt: "Dragon’s Peak", en: "Dragon’s Peak" },
+  { id: "mountains", pt: "Serra", en: "Mountains" },
+  { id: "waves", pt: "Ondas", en: "Waves" },
+  { id: "night", pt: "Noite", en: "Night" },
+];
 const start: Win[] = [{ id: "terminal", slot: 0 }];
 const knownIds = new Set(catalog("pt").byId.keys());
 const first = (list: Win[]) => list.findLast((w) => !w.min);
@@ -45,11 +50,11 @@ export default function Desktop() {
   const [layout, arrange] = useState<Positions>({});
   const [motion, moving] = useState<{ id: string; point: Point } | null>(null);
   const [context, options] = useState<Point | null>(null);
-  const [wall, setWall] = useState("mountains");
+  const [wall, setWall] = useState(wallpapers[0].id);
   const [ready, hydrate] = useState(false);
   const before = useRef<string[]>([]);
   const top = first(wins);
-  const g = iconGrid(s);
+  const g = iconGrid(s, wall === "peak");
   const icons = s.mobile ? shortcuts : [...shortcuts, "bin"];
   const layoutKey = "layout-" + (s.mobile ? "mobile" : "desktop");
   const activeId = top?.id;
@@ -109,7 +114,7 @@ export default function Desktop() {
       // Leave the shortcuts accessible on short displays, particularly in landscape.
       if (window.innerHeight < 580) windows((list) => (list === start ? [{ ...start[0], min: true }] : list));
       const wallpaper = read("wallpaper");
-      if (wallpapers.includes(wallpaper)) setWall(wallpaper);
+      if (wallpapers.some((w) => w.id === wallpaper)) setWall(wallpaper);
     });
     return () => cancelAnimationFrame(timer);
   }, []);
@@ -185,17 +190,17 @@ export default function Desktop() {
       <div className="reader scroll prefs">
         <h3>{tr("Papel de parede", "Wallpaper")}</h3>
         <div className="walls">
-          {wallpapers.map((w, i) => (
+          {wallpapers.map((w) => (
             <button
-              key={w}
-              aria-pressed={w === wall}
+              key={w.id}
+              aria-pressed={w.id === wall}
               onClick={() => {
-                setWall(w);
-                save("wallpaper", w);
+                setWall(w.id);
+                save("wallpaper", w.id);
               }}
             >
-              <span className={w}>{wall === w && <Check />}</span>
-              {[tr("Serra", "Mountains"), tr("Ondas", "Waves"), tr("Noite", "Night")][i]}
+              <span className={w.id}>{wall === w.id && <Check />}</span>
+              {w[lang]}
             </button>
           ))}
         </div>
@@ -281,7 +286,7 @@ export default function Desktop() {
                   );
                 }}
               >
-                <Art item={item} size={s.mobile ? 44 : 54} />
+                <Art item={item} size={s.mobile ? 42 : 50} />
                 <span>{item.name}</span>
               </button>
             );
@@ -292,7 +297,7 @@ export default function Desktop() {
               const i = wins.indexOf(win);
               const item = fs.get(win.id),
                 active = top?.id === win.id;
-              const rect = box(win, item, s);
+              const rect = box(win, item, s, wall === "peak");
               const nav = win.navigation;
               const current = nav ? fs.get(nav.list[nav.at]) : item;
               const title =

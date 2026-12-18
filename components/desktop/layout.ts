@@ -27,11 +27,12 @@ export function useScreen() {
 export type Screen = ReturnType<typeof useScreen>;
 const clamp = (x: number, min: number, max: number) => Math.min(Math.max(min, max), Math.max(min, x));
 
-export function iconGrid(screen: Screen) {
+export function iconGrid(screen: Screen, peak = false) {
   const { width, height, mobile, reserve } = screen;
   const area = Math.max(height - reserve, 120);
   const rows = Math.max(1, Math.min(6, Math.floor((area - 12) / 74)));
-  const cw = mobile ? Math.floor(width / 3) : 108;
+  const compact = peak && mobile && width > height && height + screen.bar < 580;
+  const cw = mobile ? Math.floor(compact ? Math.max(100, width / 4) : width / 3) : 108;
   const ch = mobile ? Math.floor(clamp(area * 0.15, 66, 94)) : Math.floor(clamp((area - 18) / rows, 70, 107));
   const cols = mobile ? 3 : Math.max(1, Math.floor((width - 12) / cw));
   const icons = mobile ? 2 : Math.max(rows, Math.floor((area - 12) / ch));
@@ -47,16 +48,30 @@ export function clampRect(rc: Rect, s: Screen): Rect {
   const height = clamp(rc.height, Math.min(270, s.height - 8), s.height - 8);
   return { width, height, x: clamp(rc.x, 4, s.width - width - 4), y: clamp(rc.y, 4, s.height - height - 4) };
 }
-export function box(win: Win, item: Entry, s: Screen): Rect {
+export function box(win: Win, item: Entry, s: Screen, peak: boolean): Rect {
   const { width, height, mobile, reserve } = s;
   if (win.max) return { x: 0, y: 0, width, height };
   const area = Math.max(height - reserve, 120);
   const shell = item.kind === "terminal";
   if (mobile) {
-    const y = shell && area >= 460 ? iconGrid(s).ch * 2 + 12 : 4;
+    const belowIcons = iconGrid(s).ch * 2 + 12;
+    const belowDragon = peak ? Math.min(Math.round(height * 0.33), area - 330) : 0;
+    const y = shell && area >= 460 ? Math.max(belowIcons, belowDragon) : 4;
     return { x: 6, y, width: width - 12, height: Math.min(area - y, shell ? 410 : area) };
   }
   if (win.rect) return clampRect(win.rect, s);
+  // Keep the dragon's head visible beside the initial terminal, or above it on portrait tablets.
+  if (peak && shell) {
+    const portrait = height > width;
+    const right = Math.min(
+      Math.round((width + 758) / 2),
+      portrait ? width - 120 : Math.max(556, Math.round(width * 0.65)),
+    );
+    const x = Math.max(126, right - 758);
+    const h = Math.min(418, area - 18);
+    const y = Math.max(Math.round((area - h) / 2), portrait ? Math.round(height * 0.33) : 0);
+    return clampRect({ x, y: Math.min(y, area - h - 5), width: right - x, height: h }, s);
+  }
   const folder = item.kind === "folder" || item.kind === "bin";
   const large = item.kind === "project" || item.kind === "chart";
   const w = large

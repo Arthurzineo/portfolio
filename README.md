@@ -8,6 +8,7 @@
 - No computador, mova uma janela pela barra de título e redimensione pelo canto inferior direito. Um clique duplo no título alterna a maximização. Use o monitor do painel superior para mostrar ou restaurar a área de trabalho.
 - Ctrl+K ou Cmd+K abre a busca. Esc fecha o menu, a galeria ou a janela em primeiro plano.
 - O menu Aplicativos oferece uma versão em lista. Ela também está disponível em `#perfil` e é exibida sem JavaScript. Links como `#projetos`, `#pesquisa`, `#inoichi` e `#megazord` abrem o conteúdo correspondente.
+- O fundo padrão é Dragon’s Peak. Em **Configurações → Papel de parede**, também estão disponíveis Serra, Ondas e Noite. O terminal abre à esquerda do dragão em telas largas. Em telas verticais, abre abaixo da cabeça quando há espaço.
 - O navegador guarda localmente o idioma, o papel de parede e a posição dos ícones. As grades de celular e computador são independentes. Em Configurações, escolha **Organizar ícones** para voltar à disposição inicial.
 
 ## Terminal

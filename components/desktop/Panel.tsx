@@ -294,7 +294,7 @@ export function Dock({ fs, open, wins, task }: Pick<PanelProps, "fs" | "open" | 
       data-running={wins.some((w) => w.id === id)}
       onClick={() => task(id)}
     >
-      <Art size={45} item={fs.get(id)} />
+      <Art size={41} item={fs.get(id)} />
     </button>
   );
   return (
@@ -311,7 +311,7 @@ export function Dock({ fs, open, wins, task }: Pick<PanelProps, "fs" | "open" | 
           aria-label={id === "github" ? "GitHub" : "LinkedIn"}
           data-title={id === "github" ? "GitHub" : "LinkedIn"}
         >
-          <Icon name={id} size={40} />
+          <Icon name={id} size={36} />
         </a>
       ))}
       <i className="divider" />
@@ -320,7 +320,7 @@ export function Dock({ fs, open, wins, task }: Pick<PanelProps, "fs" | "open" | 
         aria-label={fs.get("settings").name}
         onClick={() => open("settings")}
       >
-        <Art item={fs.get("settings")} size={45} />
+        <Art item={fs.get("settings")} size={41} />
       </button>
     </nav>
   );
