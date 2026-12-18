@@ -39,13 +39,18 @@ export function EvidenceView({ fs, open, item }: Props) {
       </div>
       <div className="evidence">
         {evidence.map(({ credential: c, image }, i) => (
-          <section key={c.id}>
-            <button className="proof" aria-label={tr("Ampliar ", "Enlarge ") + c.name} onClick={() => setZoom(i)}>
+          <section key={image.src}>
+            <button
+              className="proof"
+              aria-label={tr("Ampliar ", "Enlarge ") + image.alt[lang]}
+              onClick={() => setZoom(i)}
+            >
               <Image unoptimized alt={image.alt[lang]} src={image.src} width={image.width} height={image.height} />
               <ZoomIn size={17} />
             </button>
             <button className="proof-label" onClick={() => open(c.id)}>
-              {c.name} <span aria-hidden="true">→</span>
+              {image === c.reverse ? tr("Redes · Cursos da trilha", "Networking · Course list") : c.name}{" "}
+              <span aria-hidden="true">→</span>
             </button>
             <small>{c.issuer}</small>
           </section>
@@ -61,7 +66,8 @@ export function CredentialView({ fs, open, item }: Props) {
   const [zoom, setZoom] = useState(false);
   const c = credentials.find((entry) => entry.id === item.id)!;
   const parent = fs.get(item.parent!);
-  const image = c.proof;
+  const [reverse, flip] = useState(false);
+  const image = reverse && c.reverse ? c.reverse : c.proof;
   return (
     <div className="reader scroll credential">
       <div className="location">
@@ -76,6 +82,16 @@ export function CredentialView({ fs, open, item }: Props) {
       </div>
       <p>{c.detail[lang]}</p>
       {c.experience && <p>{c.experience[lang]}</p>}
+      {c.reverse && (
+        <div role="group" aria-label={tr("Lado do certificado", "Certificate side")}>
+          <button className="action" aria-pressed={!reverse} onClick={() => flip(false)}>
+            {tr("Certificado", "Certificate")}
+          </button>
+          <button className="action" aria-pressed={reverse} onClick={() => flip(true)}>
+            {tr("Verso · 5 cursos", "Back · 5 courses")}
+          </button>
+        </div>
+      )}
       {image && (
         <button
           className="proof"
@@ -102,9 +118,7 @@ export function CredentialView({ fs, open, item }: Props) {
           LinkedIn <ExternalLink size={14} />
         </a>
       )}
-      {zoom && (
-        <Proofs fs={fs} initial={evidence.findIndex((e) => e.credential.id === item.id)} close={() => setZoom(false)} />
-      )}
+      {zoom && <Proofs fs={fs} initial={evidence.findIndex((e) => e.image === image)} close={() => setZoom(false)} />}
     </div>
   );
 }
@@ -119,6 +133,7 @@ export function ReadingCredentials({ entries, fs }: { entries: readonly Credenti
           <div>{credentialInfo(c, lang)}</div>
           <p>{[c.detail[lang], c.experience?.[lang]].filter(Boolean).join(" ")}</p>
           {c.proof && <a href={c.proof.src}>{tr("Ver comprovante", "View certificate")}</a>}
+          {c.reverse && <a href={c.reverse.src}>{tr("Ver verso com os cursos", "View course list on back")}</a>}
           {c.source && <a href={c.source.url}>{c.source.label[lang]}</a>}
         </li>
       ))}

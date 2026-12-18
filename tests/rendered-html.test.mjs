@@ -53,15 +53,7 @@ test("the desktop and its shortcuts are present in the initial HTML", async () =
 test("the no-script reading view exposes projects, contacts, resume and research sources", async () => {
   const html = (await initialHTML()).match(/<article class="plain">[\s\S]*?<\/article>/)?.[0];
   assert.ok(html);
-  for (const project of [
-    "megazord",
-    "scribrief",
-    "endpoint-receiver",
-    "inoichi",
-    "recon-automation",
-    "web-attack-detection",
-    "openrmf",
-  ]) {
+  for (const project of ["megazord", "scribrief", "endpoint-receiver", "inoichi", "web-attack-detection", "openrmf"]) {
     assert.ok(html.includes('id="list-' + project + '"'), project);
   }
   assert.match(html, /download="Currículo\.txt"/);
@@ -87,6 +79,7 @@ test("reading view distinguishes courses, completed credentials and the Security
   assert.match(certifications, /23 de fevereiro de 2026/);
   assert.match(courses, /Web Attack Detection and Analysis/);
   assert.match(courses, /courses\.edx\.org\/certificates\//);
+  assert.match(courses, /alura-trilha\.png/);
   assert.match(courses, /cursos\.alura\.com\.br\/degree\/certificate\//);
   assert.match(courses, /4 de março de 2025.*?desec-evasao\.jpg/);
   assert.match(courses, /29 de agosto de 2023.*?desec-intro\.jpg/);
@@ -105,9 +98,23 @@ test("the portfolio shows the lab screenshots and context in the relevant sectio
   const html = await initialHTML();
   assert.doesNotMatch(html, /Publicações selecionadas|Selected posts|#publicacoes/i);
   for (const project of ["megazord", "scribrief"]) {
-    assert.equal((html.match(new RegExp('href="/projects/' + project + '-[^"]+\\.png"', "g")) ?? []).length, 3);
+    const section = html.split('id="list-' + project + '"')[1].split("</section>")[0];
+    const links = Array.from(section.matchAll(/href="(\/projects\/[^"]+\.png)"/g), (m) => m[1]);
+    assert.equal(links.length, 12);
+    assert.equal(new Set(links).size, 12);
+    assert.equal((section.match(/<details/g) ?? []).length, 4);
   }
   assert.match(html, /Demonstração com dados fictícios/);
+  assert.match(html, /desec-smart-recon\.png/);
+  assert.doesNotMatch(html, /recon(?:-| |%20)automation/i);
+  assert.match(html, /site_cooking/);
+  assert.match(html, /111 das 240/);
+  assert.match(html, /sete bases/i);
+  assert.match(html, /0,894/);
+  assert.match(html, /set\/2025 — presente/);
+  assert.match(html, /OpenSearch/);
+  assert.match(html, /14h06 UTC/);
+  assert.match(html, /15 segundos de sobreposição/);
   assert.match(html, /808 em 900/);
   assert.match(html, /nove dias/);
   assert.match(html, /Syslog/);

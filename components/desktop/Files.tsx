@@ -21,7 +21,9 @@ import { CredentialView, EvidenceView, ReadingCredentials } from "./Credentials"
 import { experience, profile, projects, type Project } from "@/content/portfolio";
 import { scores } from "@/content/experiment";
 import { Art } from "./Artwork";
-import { Experiment } from "./Experiment";
+import { guides } from "@/content/guides";
+import { ProjectGuide, ReadingGuide } from "./ProjectGuide";
+import { Comparison, Experiment } from "./Experiment";
 import { Icon } from "./Icon";
 import { ReceiverExample } from "./ReceiverExample";
 import { Lightbox } from "./Lightbox";
@@ -302,6 +304,8 @@ function Links({ fs, open, item }: Props) {
 function ProjectView({ project, open, fs }: { project: Project; open: Open; fs: Files }) {
   const { lang, tr } = fs;
   const [zoom, setZoom] = useState<number | null>(null);
+  const chapters = guides[project.id];
+  if (chapters) return <ProjectGuide key={project.id} chapters={chapters} project={project} open={open} fs={fs} />;
   return (
     <div className="reader scroll">
       <div className="location">
@@ -322,11 +326,7 @@ function ProjectView({ project, open, fs }: { project: Project; open: Open; fs: 
           <ExternalLink size={15} />
         </a>
       )}
-      {project.id === "web-attack-detection" && (
-        <button className="action" onClick={() => open("experiment")}>
-          {tr("Ver resultados", "View results")}
-        </button>
-      )}
+
       {project.id === "endpoint-receiver" && <ReceiverExample fs={fs} />}
       {project.demo && (
         <p className="lab-label">{tr("Demonstração com dados fictícios", "Demo with simulated data")}</p>
@@ -343,11 +343,7 @@ function ProjectView({ project, open, fs }: { project: Project; open: Open; fs: 
         </div>
       )}
       {project.note && <p>{project.note[lang]}</p>}
-      {project.id === "megazord" && (
-        <button className="action" onClick={() => open("inoichi")}>
-          {tr("Ver inventário do INOICHI", "Explore INOICHI inventory")} →
-        </button>
-      )}
+
       {project.id === "inoichi" && (
         <button className="action" onClick={() => open("megazord")}>
           {tr("Investigar no Megazord", "Investigate with Megazord")} →
@@ -390,8 +386,8 @@ export function DocumentView(props: Props) {
           <h2>CatBoost · LODO C</h2>
           <p>
             {tr(
-              "F1 médio por base de teste, arredondado para três casas.",
-              "Mean test F1 per dataset, rounded to three decimal places.",
+              "Série histórica do F1 por base de teste. As amostras diferem da avaliação controlada.",
+              "Historical F1 by test dataset. Samples differ from the controlled evaluation.",
             )}
           </p>
           <table>
@@ -421,6 +417,11 @@ export function DocumentView(props: Props) {
     case "chart":
       return (
         <div className="reader scroll">
+          <h2>{tr("Generalização na detecção de injeção de SQL", "Generalization in SQL injection detection")}</h2>
+          <button className="action" onClick={() => open("web-attack-detection")}>
+            {tr("Ler o estudo", "Read the study")} →
+          </button>
+          <Comparison lang={lang} />
           <Experiment lang={lang} />
           <DownloadFile item={fs.get("scores")} fs={fs} />
         </div>
@@ -484,11 +485,15 @@ export function PlainView({ fs, back }: { fs: Files; back: () => void }) {
             <small className="lab-label">{tr("Demonstração com dados fictícios", "Demo with simulated data")}</small>
           )}
           {p.repository && <a href={p.repository}>{tr("Código no GitHub", "Code on GitHub")}</a>}
-          {p.images.map((im) => (
-            <a key={im.src} href={im.src}>
-              {im.alt[lang]}
-            </a>
-          ))}
+          {guides[p.id] ? (
+            <ReadingGuide chapters={guides[p.id]!} lang={lang} />
+          ) : (
+            p.images.map((im) => (
+              <a key={im.src} href={im.src}>
+                {im.alt[lang]}
+              </a>
+            ))
+          )}
         </section>
       ))}
       <h2>{fs.get("experience").name}</h2>
@@ -498,7 +503,7 @@ export function PlainView({ fs, back }: { fs: Files; back: () => void }) {
           <p>
             {r.period[lang]} · {r.org[lang]}
           </p>
-          <p>{r.description[lang]}</p>
+          <p className="job-description">{r.description[lang]}</p>
         </section>
       ))}
       <p>{fs.get("education").text}</p>
@@ -507,6 +512,7 @@ export function PlainView({ fs, back }: { fs: Files; back: () => void }) {
       <h2>{fs.get("courses").name}</h2>
       <ReadingCredentials entries={courses} fs={fs} />
       <h2>{fs.get("research").name}</h2>
+      <Comparison lang={lang} />
       <Experiment lang={lang} />
     </article>
   );

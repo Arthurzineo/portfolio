@@ -14,3 +14,25 @@ export const scores = [
   { label: "site_sqli", raw: 0.813, canonical: 0.855 },
   { label: "srbh", raw: 0.669, canonical: 0.744 },
 ] as const;
+
+// Controlled multisource LODO. Unweighted averages across targets in the revised thesis (table lodo-macro).
+// Each pair is [original, decoded]. These are separate from the historical per-target tables above.
+export const controlled = [
+  {
+    pt: "CatBoost",
+    en: "CatBoost",
+    f1: [0.784, 0.894],
+    recall: [0.76, 0.915],
+    fpr: [0.163, 0.139],
+    gap: [0.207, 0.101],
+  },
+  {
+    pt: "Regressão Logística",
+    en: "Logistic regression",
+    f1: [0.733, 0.844],
+    recall: [0.803, 0.879],
+    fpr: [0.409, 0.202],
+    gap: [0.247, 0.147],
+  },
+  { pt: "MLP", en: "MLP", f1: [0.81, 0.867], recall: [0.811, 0.88], fpr: [0.179, 0.151], gap: [0.178, 0.126] },
+] as const;

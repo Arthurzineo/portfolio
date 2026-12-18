@@ -1,23 +1,18 @@
+import { guideImages } from "./guides";
+
 /** Shared bilingual content for the desktop and the reading view. */
 export type Lang = "pt" | "en";
 export type Loc = Readonly<Record<Lang, string>>;
 
-export type ProjectId =
-  | "megazord"
-  | "scribrief"
-  | "endpoint-receiver"
-  | "inoichi"
-  | "recon-automation"
-  | "web-attack-detection"
-  | "openrmf";
+export type ProjectId = "megazord" | "scribrief" | "endpoint-receiver" | "inoichi" | "web-attack-detection" | "openrmf";
 
 export const profile = {
   name: "Arthur Gonçalves",
   handle: "Dr4g0nR00t",
   role: { pt: "Security Engineering e AI Security", en: "Security Engineering and AI Security" } as Loc,
   intro: {
-    pt: "Desenvolvo ferramentas que ajudam equipes de segurança a investigar alertas. Pesquiso a detecção de ataques web com aprendizado de máquina e estudo como proteger sistemas de IA.",
-    en: "I build tools to help security teams investigate alerts. I research machine learning for web attack detection and study how to protect AI systems.",
+    pt: "Desenvolvo ferramentas que ajudam equipes de segurança a investigar alertas. No meu TCC, estudei como detectar injeção de SQL quando muda a origem dos dados. Também pesquiso segurança de sistemas de IA.",
+    en: "I build tools to help security teams investigate alerts. My thesis examined how SQL injection detection holds up across data sources. I also study AI security.",
   } as Loc,
   motto: "Security is a process, not a product.",
   mottoAuthor: "Bruce Schneier",
@@ -63,48 +58,16 @@ export const projects: readonly Project[] = [
     title: "Megazord",
     category: { pt: "Investigação de incidentes", en: "Incident investigation" },
     question: {
-      pt: "O download foi bloqueado ou o arquivo chegou à estação?",
-      en: "Was the download blocked, or did the file reach the endpoint?",
+      pt: "Como descobrir quais máquinas estão envolvidas em um alerta?",
+      en: "How do you find the devices involved in an alert?",
     },
     description: {
-      pt: "No Megazord, integrei o INOICHI a um portal que reúne alertas de EDR, inventário do GLPI e logs do Wazuh. No caso Aurora, duas estações acessam o mesmo destino. O grafo conecta os registros e o relatório mostra os bloqueios e a resposta 403 do proxy. As evidências não confirmam execução do arquivo.",
-      en: "In Megazord, I integrated INOICHI into a portal that brings together EDR alerts, GLPI inventory and Wazuh logs. In the Aurora case, two endpoints contact the same destination. The graph connects the records and the report shows the blocks and the proxy’s 403 response. The evidence does not establish that the file ran.",
-    },
-    note: {
-      pt: "O gateway verifica as permissões de cada consulta. A IA usa ferramentas MCP com acesso delimitado, e o PostgreSQL preserva as evidências para que outro analista possa retomar o caso.",
-      en: "The gateway checks permissions for each query. The AI uses scoped MCP tools, and PostgreSQL stores the evidence so another analyst can resume the investigation.",
+      pt: "Criei o Megazord para reunir inventário, proteção de estações e investigação de incidentes em um portal. O INOICHI v3 é o módulo que compara as máquinas cadastradas no GLPI com as que a central de endpoints protege. A partir dessa lista, o analista consegue relacionar alertas de EDR aos registros do Wazuh e reconstruir o que aconteceu.",
+      en: "I built Megazord to bring inventory, endpoint protection and incident investigation into one portal. Its INOICHI v3 module compares computers registered in GLPI with devices covered by endpoint protection. Analysts can then connect EDR alerts with Wazuh logs to reconstruct events.",
     },
     tags: ["React", "Node.js", "Go", "PostgreSQL", "MCP", "EDR", "Wazuh"],
     demo: true,
-    images: [
-      {
-        src: "/projects/megazord-aurora.png",
-        width: 1460,
-        height: 1192,
-        alt: {
-          pt: "Caso Aurora · Estações, ativos do GLPI e eventos do proxy no grafo de evidências.",
-          en: "Aurora case · Endpoints, GLPI assets and proxy events in the evidence graph.",
-        },
-      },
-      {
-        src: "/projects/megazord-edr.png",
-        width: 1458,
-        height: 402,
-        alt: {
-          pt: "Investigação EDR · Da abertura do navegador à quarentena de um arquivo de teste.",
-          en: "EDR investigation · From browser launch to quarantine of a test file.",
-        },
-      },
-      {
-        src: "/projects/megazord-relatorio.png",
-        width: 984,
-        height: 425,
-        alt: {
-          pt: "Relatório Aurora · Linha do tempo dos bloqueios e limites da conclusão.",
-          en: "Aurora report · Timeline of blocked requests and limits of the findings.",
-        },
-      },
-    ],
+    images: guideImages("megazord"),
   },
   {
     id: "scribrief",
@@ -125,35 +88,7 @@ export const projects: readonly Project[] = [
     repository: "https://github.com/Arthurzineo/Scribrief-OSS",
     tags: ["React", "Django", "Celery", "FFmpeg", "PostgreSQL", "Valkey"],
     demo: true,
-    images: [
-      {
-        src: "/projects/scribrief-transcricao.png",
-        width: 1600,
-        height: 1223,
-        alt: {
-          pt: "Transcrição · Revisão de falas com áudio sincronizado e identificação dos participantes.",
-          en: "Transcript · Reviewing speakers and their statements with synchronized audio.",
-        },
-      },
-      {
-        src: "/projects/scribrief-ata.png",
-        width: 662,
-        height: 814,
-        alt: {
-          pt: "Ata editável · Decisões, responsáveis e prazos do próximo trimestre.",
-          en: "Editable minutes · Decisions, owners and deadlines for the next quarter.",
-        },
-      },
-      {
-        src: "/projects/scribrief-mapa.png",
-        width: 1120,
-        height: 674,
-        alt: {
-          pt: "Mapa mental exportado · Prioridades, indicadores e próximos passos da reunião.",
-          en: "Exported mind map · Meeting priorities, metrics and next steps.",
-        },
-      },
-    ],
+    images: guideImages("scribrief"),
   },
   {
     id: "endpoint-receiver",
@@ -186,6 +121,10 @@ export const projects: readonly Project[] = [
       pt: "O INOICHI v3 é o módulo de inventário do Megazord. Ele cruza os ativos do GLPI com os registros da central de endpoints para identificar máquinas sem proteção e acompanhar a correção do agente.",
       en: "INOICHI v3 is the inventory module in Megazord. It compares GLPI assets with central endpoint records to identify unprotected devices and track agent remediation.",
     },
+    note: {
+      pt: "Uma máquina que aparece no tráfego de saída do firewall e não consta na central pode ter um agente inativo, um registro desatualizado ou uma exceção autorizada. O painel separa os candidatos das exceções e mostra o avanço das verificações. Antes de intervir, o operador confirma a identidade do ativo e a situação do agente.",
+      en: "A device seen in outbound firewall traffic but missing from the management console may have an inactive agent, an outdated record or an approved exception. The dashboard separates candidates from exceptions and tracks checks. The operator verifies the asset identity and agent status before taking action.",
+    },
     tags: ["Megazord", "GLPI", "EDR", "Redis"],
     demo: true,
     images: [
@@ -201,44 +140,23 @@ export const projects: readonly Project[] = [
     ],
   },
   {
-    id: "recon-automation",
-    title: "Recon Automation",
-    category: { pt: "Automação", en: "Automation" },
-    question: {
-      pt: "Como comparar descobertas de ferramentas que geram saídas diferentes?",
-      en: "How can we compare findings across tools with different output formats?",
-    },
-    description: {
-      pt: "Um serviço em Go coordena a execução das ferramentas, padroniza os resultados e mantém um histórico para análise.",
-      en: "Go-based orchestration for reconnaissance tools, structured parsers, and continuous analysis storage.",
-    },
-    tags: ["Go", "Nmap", "httpx", "Docker"],
-    images: [
-      {
-        src: "/recon-automation-smart-recon-certificate.png",
-        width: 1115,
-        height: 788,
-        alt: {
-          pt: "Certificado Smart Recon para Pentest de Arthur Gonçalves",
-          en: "Arthur Gonçalves Smart Recon for Pentest certificate",
-        },
-      },
-    ],
-  },
-  {
     id: "web-attack-detection",
-    title: "Web Attack Detection",
-    category: { pt: "Pesquisa aplicada", en: "Applied research" },
+    title: "TCC · SQL Injection",
+    category: { pt: "Engenharia de Software · UCS", en: "Software Engineering · UCS" },
     question: {
-      pt: "O detector reconhece o ataque ou apenas os padrões da base de treino?",
-      en: "Does the model recognize attacks or just patterns in the training data?",
+      pt: "O que faz um detector de injeção de SQL generalizar?",
+      en: "What makes a SQL injection detector generalize?",
     },
     repository: "https://github.com/Arthurzineo/sqli-cross-dataset-generalization-clean",
     description: {
-      pt: "Treino modelos para detectar SQL Injection e avalio o desempenho em bases que ficaram de fora do treinamento. Assim, consigo medir quanto o resultado muda com a origem dos dados.",
-      en: "A study of generalization in machine-learning detection of SQL Injection: detectors are trained on a set of datasets and measured on datasets never seen.",
+      pt: "Treinei detectores de injeção de SQL e testei cada um em dados de uma origem que ele nunca tinha visto. No TCC de Engenharia de Software da UCS, quis descobrir quais bases vale a pena combinar e se decodificar o texto melhora a detecção. Usei o F1 para medir o equilíbrio entre encontrar ataques e acertar ao emitir um alerta.",
+      en: "I trained SQL injection detectors and evaluated each on data from an unseen source. For my Software Engineering thesis at UCS, I studied which datasets to combine and whether decoding requests improves detection. I used F1 to capture the balance between finding attacks and raising accurate alerts.",
     },
-    tags: ["Machine Learning", "SQL Injection", "Generalization", "Leave-one-dataset-out"],
+    note: {
+      pt: "O estudo comparou três modelos em sete bases. A decodificação melhorou o F1 em 20 das 21 combinações de modelo e base. Retirar uma fonte de treino melhorou o F1 em 111 das 240 comparações controladas.",
+      en: "The study compared three models on seven datasets. Decoding improved F1 for 20 of 21 model and dataset combinations. Removing a training source improved F1 in 111 of 240 controlled comparisons.",
+    },
+    tags: ["SQLi", "Machine Learning", "LODO", "CatBoost", "MLP", "Web Attack Detection"],
     images: [],
   },
   {
@@ -251,8 +169,8 @@ export const projects: readonly Project[] = [
     },
     // Corrected by the owner on 2026-11-14: it manages the NIST AI RMF, it is not an agent orchestrator.
     description: {
-      pt: "Plataforma open source para gerenciar o padrão NIST AI Risk Management Framework (AI RMF).",
-      en: "An open-source platform for managing the NIST AI Risk Management Framework (AI RMF).",
+      pt: "Desenvolvo o OpenRMF para organizar a gestão de riscos de IA com o NIST AI Risk Management Framework. A equipe registra os projetos, compara o perfil atual com a meta e acompanha lacunas nas quatro funções do framework. O painel reúne os riscos por gravidade, ações em atraso e evidências pendentes.",
+      en: "I am building OpenRMF to organize AI risk management around the NIST AI Risk Management Framework. Teams register projects, compare their current and target profiles and track gaps across the four functions. The dashboard groups risks by severity and shows overdue actions and outstanding evidence.",
     },
     // review: release window carried over from the previous site.
     note: { pt: "Disponibilização prevista até o fim de 2026.", en: "Planned for release by the end of 2026." },
@@ -281,9 +199,9 @@ export type Role = {
 export const experience: readonly Role[] = [
   {
     id: "ucs-senior",
-    start: 2026,
+    start: 2025,
     end: null,
-    period: { pt: "2026 — presente", en: "2026 — present" },
+    period: { pt: "set/2025 — presente", en: "Sep 2025 — present" },
     role: { pt: "Técnico de TI Sênior", en: "Senior IT Technician" },
     org: { pt: "Fundação Universidade de Caxias do Sul (FUCS)", en: "Fundação Universidade de Caxias do Sul (FUCS)" },
     description: {
@@ -294,46 +212,46 @@ export const experience: readonly Role[] = [
   {
     id: "ucs-mid",
     start: 2023,
-    end: 2026,
-    period: { pt: "2023 — 2026", en: "2023 — 2026" },
+    end: 2025,
+    period: { pt: "abr/2023 — set/2025", en: "Apr 2023 — Sep 2025" },
     role: { pt: "Técnico de TI Pleno", en: "Mid-level IT Technician" },
     org: { pt: "Universidade de Caxias do Sul", en: "University of Caxias do Sul" },
     description: {
-      pt: "Atuação em segurança operacional, gestão de endpoints, observabilidade e desenvolvimento de automações para o ambiente corporativo.",
-      en: "Operational security, endpoint management, observability, and automation development for the corporate environment.",
+      pt: "• Gerenciamento de 4.000 dispositivos com proteção corporativa de endpoints e EDR.\n• Implementação de EDR para proteção avançada.\n• Implementação e gestão do Wazuh (regras e integração SIEM).\n• Monitoramento básico de SIEM.\n• Resposta a incidentes com análise de logs no Wazuh.\n• Uso do OpenSearch para automatizar a busca por dispositivos sem antivírus.\n• Apoio na análise e aquisição de ativos de TI e infraestrutura.",
+      en: "• Managed 4,000 devices with enterprise endpoint protection and EDR.\n• Deployed EDR for advanced protection.\n• Implemented and managed Wazuh, including rules and SIEM integration.\n• Performed basic SIEM monitoring.\n• Responded to incidents by analyzing Wazuh logs.\n• Automated searches for unprotected devices with OpenSearch.\n• Assisted in assessment and procurement of IT assets and infrastructure.",
     },
   },
   {
     id: "ucs-junior",
     start: 2022,
     end: 2023,
-    period: { pt: "2022 — 2023", en: "2022 — 2023" },
+    period: { pt: "set/2022 — mar/2023", en: "Sep 2022 — Mar 2023" },
     role: { pt: "Técnico de TI Júnior", en: "Junior IT Technician" },
     org: { pt: "Universidade de Caxias do Sul", en: "University of Caxias do Sul" },
     description: {
-      pt: "Administração de ambientes Windows e Linux, troubleshooting, redes e evolução de controles operacionais de segurança.",
-      en: "Windows and Linux administration, troubleshooting, networking, and continuous improvement of operational security controls.",
+      pt: "• Atendimento de chamados externos.\n• Suporte em demandas de help desk.\n• Atendimento a chamados de nível 1 (N1).\n• Manutenção e configuração de computadores.",
+      en: "• Handled external service requests.\n• Supported help desk operations.\n• Resolved first-level (L1) tickets.\n• Maintained and configured computers.",
     },
   },
   {
     id: "introduce-analyst",
     start: 2022,
     end: 2022,
-    period: { pt: "2022", en: "2022" },
+    period: { pt: "abr/2022 — ago/2022", en: "Apr 2022 — Aug 2022" },
     role: { pt: "Analista de Suporte de TI Júnior", en: "Junior IT Support Analyst" },
-    org: { pt: "Introduce", en: "Introduce" },
+    org: { pt: "Introduce – Tecnologia para Crescer", en: "Introduce – Tecnologia para Crescer" },
     description: {
-      pt: "Atendimento e suporte técnico a usuários, diagnóstico de incidentes e sustentação de sistemas.",
-      en: "User support, incident diagnosis, and day-to-day system operations.",
+      pt: "• Atendimento técnico em switches, firewalls e endpoints Sophos e Google Workspace.\n• Projetos de outsourcing de TI.\n• Colaboração em adequação à LGPD.\n• Especialização Privally (LGPD).\n• Certificação Sophos Engineer.",
+      en: "• Provided technical support for switches, Sophos firewalls and endpoints, and Google Workspace.\n• Worked on IT outsourcing projects.\n• Assisted with Brazilian data protection law (LGPD) compliance.\n• Completed Privally specialization in LGPD.\n• Earned the Sophos Engineer certification.",
     },
   },
   {
     id: "introduce-intern",
     start: 2021,
-    end: 2021,
-    period: { pt: "2021", en: "2021" },
+    end: 2022,
+    period: { pt: "jun/2021 — mar/2022", en: "Jun 2021 — Mar 2022" },
     role: { pt: "Estagiário de TI", en: "IT Intern" },
-    org: { pt: "Introduce", en: "Introduce" },
+    org: { pt: "Introduce – Tecnologia para Crescer", en: "Introduce – Tecnologia para Crescer" },
     description: {
       pt: "Início da trajetória profissional com suporte técnico, preparação de equipamentos e atendimento a usuários.",
       en: "Started a professional career with technical support, equipment preparation, and user assistance.",
@@ -346,33 +264,5 @@ export const education: Loc = {
   pt: "Engenharia de Software · Universidade de Caxias do Sul · 2022–2026 (previsão).",
   en: "Software Engineering · University of Caxias do Sul · 2022–2026 (expected).",
 };
-
-// review: rewritten on 2026-11-14 from what the owner said about the current scope of the thesis.
-// The old paper title and the stacking pipeline were removed because the thesis changed focus.
-export const research = {
-  focus: {
-    pt: "A pergunta central é se um detector de SQL Injection continua funcionando fora dos dados em que foi treinado.",
-    en: "The central question is whether a SQL Injection detector keeps working outside the data it was trained on.",
-  } as Loc,
-  datasets: {
-    pt: "No experimento LODO C, cada uma das sete bases serve como teste uma vez. As demais são usadas para treinar o modelo.",
-    en: "In the LODO C experiment, each of the seven datasets serves as the test set once. The remaining datasets are used for training.",
-  } as Loc,
-  protocol: [
-    { pt: "Reunir as sete bases de dados", en: "Gather the seven datasets" },
-    { pt: "Treinar o detector em seis delas", en: "Train the detector on six of them" },
-    { pt: "Testar na base que ficou de fora", en: "Test on the one left out" },
-    { pt: "Repetir até cada base ter sido a de teste", en: "Repeat until each dataset has been the test set" },
-  ] as readonly Loc[],
-  protocolName: "leave-one-dataset-out",
-  metrics: {
-    pt: "Avaliação orientada por precision, recall, F1-score e AUC-PR.",
-    en: "Evaluation focused on precision, recall, F1-score, and AUC-PR.",
-  } as Loc,
-  publication: {
-    pt: "Código e tabelas disponíveis no GitHub.",
-    en: "Code and tables are available on GitHub.",
-  } as Loc,
-} as const;
 
 export const projectById = Object.fromEntries(projects.map((p) => [p.id, p])) as Record<ProjectId, Project>;

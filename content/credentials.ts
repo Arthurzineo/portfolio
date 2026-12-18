@@ -10,6 +10,7 @@ export type Credential = {
   issued?: string;
   status?: "progress";
   proof?: ProjectImage;
+  reverse?: ProjectImage;
   source?: { url: string; label: Loc };
 };
 
@@ -149,7 +150,6 @@ export const courses: readonly Credential[] = [
   },
   {
     id: "smart-recon",
-    project: "recon-automation",
     name: "Smart Recon para Pentest",
     issuer: "Desec Security",
     issued: "2024-12-01",
@@ -158,7 +158,7 @@ export const courses: readonly Credential[] = [
       en: "15 hours of training on reconnaissance and organizing information for penetration tests.",
     },
     proof: {
-      src: "/recon-automation-smart-recon-certificate.png",
+      src: "/credentials/desec-smart-recon.png",
       width: 1115,
       height: 788,
       alt: {
@@ -234,6 +234,15 @@ export const courses: readonly Credential[] = [
         en: "Alura certificate of completion for the computer networking path.",
       },
     },
+    reverse: {
+      src: "/credentials/alura-trilha.png",
+      width: 1089,
+      height: 384,
+      alt: {
+        pt: "Verso do certificado de Redes de computadores da Alura, com os cinco cursos da trilha.",
+        en: "Back of the Alura computer networking certificate showing all five courses.",
+      },
+    },
     source: {
       url: "https://cursos.alura.com.br/degree/certificate/3ea14281-2a39-4354-a91a-897f6eb4fd34",
       label: verify,
@@ -272,7 +281,9 @@ export const courses: readonly Credential[] = [
 ];
 
 export const credentials = [...certifications, ...courses];
-export const evidence = credentials.flatMap((c) => (c.proof ? [{ credential: c, image: c.proof }] : []));
+export const evidence = credentials.flatMap((credential) =>
+  [credential.proof, credential.reverse].flatMap((image) => (image ? [{ credential, image }] : [])),
+);
 
 // Keep month-only dates at the precision supplied by the issuer.
 export function issueDate(iso: string, lang: Lang) {

@@ -58,8 +58,11 @@ export function box(win: Win, item: Entry, s: Screen): Rect {
   }
   if (win.rect) return clampRect(win.rect, s);
   const folder = item.kind === "folder" || item.kind === "bin";
-  const w = Math.min(shell ? 758 : folder ? 842 : item.kind === "settings" ? 550 : 730, width - 240);
-  const h = Math.min(shell ? 418 : folder ? 490 : 560, area - 18);
+  const large = item.kind === "project" || item.kind === "chart";
+  const w = large
+    ? Math.min(916, width - 104)
+    : Math.min(shell ? 758 : folder ? 842 : item.kind === "settings" ? 550 : 730, width - 240);
+  const h = Math.min(large ? 720 : shell ? 418 : folder ? 490 : 560, area - 18);
   const shift = (win.slot % 5) * 21;
   return clampRect(
     {

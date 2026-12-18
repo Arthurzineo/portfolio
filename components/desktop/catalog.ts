@@ -1,5 +1,6 @@
-import { education, experience, profile, projects, research, type Lang } from "@/content/portfolio";
+import { education, experience, profile, projects, projectById, type Lang } from "@/content/portfolio";
 import { certifications, courses, credentialText } from "@/content/credentials";
+import { guides } from "@/content/guides";
 import { scores } from "@/content/experiment";
 
 export type Entry = {
@@ -37,6 +38,8 @@ export const aliases: Record<string, string> = {
   experiencia: "experience",
   certificacoes: "certifications",
   pesquisa: "research",
+  tcc: "web-attack-detection",
+  sqli: "web-attack-detection",
   formacao: "education",
   contato: "contact",
   cursos: "courses",
@@ -78,8 +81,8 @@ export function catalog(lang: Lang) {
     ),
     "",
     tr(
-      "Na minha pesquisa, investigo se os modelos que detectam SQL Injection continuam funcionando quando muda a origem dos dados.",
-      "My research explores whether SQL injection classifiers keep working when the source of the data changes.",
+      "Na pesquisa, construí duas aplicações de laboratório, um fórum de SQL e um site de culinária. Investiguei por que palavras legítimas em ambos podem provocar alarmes falsos e como a seleção das bases de treino afeta o detector.",
+      "For my research I built two lab applications, a SQL forum and a cooking site. I investigated why legitimate words in both can trigger false alarms and how training source selection affects the detector.",
     ),
     "",
     tr(
@@ -193,17 +196,18 @@ export function catalog(lang: Lang) {
       kind: "text",
       parent: "research",
       text: [
-        research.focus[lang],
-        research.datasets[lang],
-        research.protocolName,
-        ...research.protocol.map((s, i) => i + 1 + ". " + s[lang]),
-        research.metrics[lang],
-        projects.find((p) => p.id === "web-attack-detection")?.repository,
+        projectById["web-attack-detection"].question[lang],
+        projectById["web-attack-detection"].description[lang],
+        ...guides["web-attack-detection"]!.flatMap((chapter, i) => [
+          i + 1 + ". " + chapter.heading[lang],
+          ...chapter.steps.map((step) => step.title[lang] + "\n" + step.body[lang]),
+        ]),
+        projectById["web-attack-detection"].repository,
       ].join("\n\n"),
     },
     {
       id: "scores",
-      name: "CatBoost.csv",
+      name: tr("CatBoost-histórico.csv", "CatBoost-historical.csv"),
       kind: "sheet",
       parent: "research",
       text: [
