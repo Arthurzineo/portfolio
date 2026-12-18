@@ -583,7 +583,7 @@ img {
   margin-right: 1px;
 }
 .command,
-.output pre {
+.output > pre {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   font: inherit;
@@ -594,15 +594,29 @@ img {
   gap: 22px;
   margin: 20px 0 24px;
 }
-.dragon {
-  filter: saturate(0.78);
-  mix-blend-mode: screen;
-  mask-image: radial-gradient(ellipse 53% 57%, black 79%, transparent 100%);
-  width: 202px;
-  height: 202px;
-  object-fit: contain;
-  flex-shrink: 0;
-  margin-inline: -4px;
+.ascii-dragon {
+  flex: none;
+  margin: 0;
+  font: 710 min(11px, 1.46cqw)/0.92 var(--mono);
+  font-variant-ligatures: none;
+  white-space: pre;
+  letter-spacing: 0;
+  color: #479ceb;
+  text-size-adjust: none;
+  -webkit-text-size-adjust: none;
+}
+.ascii-dragon .scales {
+  color: #387fce;
+}
+.ascii-dragon .crest {
+  color: #5ad7f8;
+}
+.ascii-dragon .eyes {
+  color: #d8fbff;
+  font-weight: 800;
+}
+.ascii-dragon .compact {
+  display: none;
 }
 .spec {
   min-width: 0;
@@ -660,7 +674,7 @@ img {
 .output {
   margin-bottom: 5px;
 }
-.output pre {
+.output > pre {
   color: #c8d8ed;
   margin-block: 6px;
 }
@@ -714,10 +728,6 @@ img {
   .fetch {
     gap: 15px;
   }
-  .dragon {
-    width: 26cqw;
-    height: auto;
-  }
   .spec h1 {
     font-size: 23px;
   }
@@ -733,9 +743,6 @@ img {
   .fetch {
     margin: 18px 0;
     gap: 12px;
-  }
-  .dragon {
-    width: 21cqw;
   }
   .spec h1 {
     font-size: 21px;
@@ -765,17 +772,24 @@ img {
     width: 100%;
   }
   .spec h1 {
+    width: fit-content;
     font-size: 5cqw;
     padding-top: 4px;
   }
-  .dragon {
+  .ascii-dragon {
     position: absolute;
-    right: -3px;
+    right: 0;
     top: -6px;
-    width: 17cqw;
+    font-size: min(2.3cqw, 9px);
+  }
+  .ascii-dragon .full {
+    display: none;
+  }
+  .ascii-dragon .compact {
+    display: inline;
   }
   .rule {
-    width: 76%;
+    width: 71%;
     line-height: 2;
   }
   .spec dl div {
@@ -804,8 +818,8 @@ img {
   .fetch {
     margin: 12px 0;
   }
-  .dragon {
-    width: min(23cqw, 150px);
+  .ascii-dragon {
+    font-size: min(1.46cqw, 9px);
   }
 }
 @container (max-height: 325px) and (max-width: 490px) {

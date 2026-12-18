@@ -47,8 +47,31 @@ test("the desktop and its shortcuts are present in the initial HTML", async () =
   assert.match(html, /<h1>Arthur Gonçalves<\/h1>/);
   assert.match(html, /fastfetch/);
   assert.match(html, /Sobre mim\.txt/);
-  assert.match(html, /<img[^>]+dragon\.webp/);
+  assert.doesNotMatch(html, /<img[^>]+dragon\.webp/);
   assert.doesNotMatch(html, /<canvas|NeuralScene|horizon\.webp/);
+});
+
+test("fastfetch has selectable ASCII dragons for wide and narrow terminals", async () => {
+  const html = await initialHTML();
+  const dragon = html.match(/<pre class="ascii-dragon" aria-hidden="true">([\s\S]*?)<\/pre>/)?.[1];
+  assert.ok(dragon);
+  for (const [variant, height, width] of [
+    ["full", 20, 33],
+    ["compact", 8, 15],
+  ]) {
+    const start = dragon.split('<span class="' + variant + '">')[1];
+    const art = start
+      .split('<span class="compact">')[0]
+      .replace(/<[^>]+>/g, "")
+      .replaceAll("&lt;", "<")
+      .replaceAll("&gt;", ">");
+    const rows = art.split("\n");
+    assert.equal(rows.length, height);
+    assert.equal(Math.max(...rows.map((row) => row.length)), width);
+    assert.match(art, /^[\x20-\x7e\n]+$/);
+    assert.match(art, /01/);
+    assert.match(art, /@.*@/);
+  }
 });
 
 test("the no-script reading view exposes projects, contacts, resume and research sources", async () => {

@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { AsciiDragon } from "./AsciiDragon";
 import { useEffect, useRef, useState } from "react";
 import type { Entry, Files, Open } from "./catalog";
 
@@ -18,7 +18,7 @@ function Fetch({ fs }: { fs: Files }) {
   const { tr } = fs;
   return (
     <div className="fetch">
-      <Image unoptimized className="dragon" src="/dragon.webp" alt="" width="186" height="186" fetchPriority="high" />
+      <AsciiDragon />
       <div className="spec">
         <h1>Arthur Gonçalves</h1>
         <div className="rule" aria-hidden="true">

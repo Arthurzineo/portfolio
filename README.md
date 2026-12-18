@@ -26,6 +26,8 @@ cd ..
 whoami
 ```
 
+Os comandos `fastfetch` e `neofetch` exibem o perfil com um dragão em texto ASCII selecionável. A versão compacta aparece quando a janela tem até 490 px de largura interna.
+
 Tab completa nomes quando há uma única correspondência na pasta atual. As setas percorrem o histórico da sessão. Os arquivos TXT e CSV podem ser baixados pelo visualizador.
 
 ## Desenvolvimento
